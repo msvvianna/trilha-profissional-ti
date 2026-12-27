@@ -5,3 +5,10 @@ ENV/
 .ipynb_checkpoints/
 
 __pycache__/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+arvore_diretorios.txt
+.~lock.*
