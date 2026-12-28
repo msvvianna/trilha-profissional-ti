@@ -1,6 +1,6 @@
 # Modelagem Computacional e algoritmos
 
-## 📅 26/12/2026
+## 📅 28/12/2026
 
 ### Aula 0 – Introdução ao curso
 

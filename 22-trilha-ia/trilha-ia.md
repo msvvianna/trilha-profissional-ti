@@ -17,9 +17,9 @@ Diário de estudos da trilha, recomeçada do zero em 26/12/2026.
 
 ---
 
-## Aula 01 — 26/12/2026
+## 📅 28/12/2026
 
-### Preparação do ambiente
+### Aula 01 — Preparação do ambiente
 
 ```bash
 cd ~/trilha-profissional-ti-2026/22-trilha-ia
@@ -191,9 +191,9 @@ status: {}
 
 ---
 
-## Aula 02 — 27/12/2026
+## 📅 /12/2026
 
-### Revisão da Aula 01
+### Aula 02 - Revisão da Aula 01
 
 | Pergunta | Resposta |
 |---|---|

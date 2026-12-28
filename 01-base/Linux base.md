@@ -1,6 +1,6 @@
 # Linux
 
-## 📅 26/12/2026
+## 📅 28/12/2026
 
 ### Aula 1 – Introdução sobre o curso
 
