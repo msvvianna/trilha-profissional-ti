@@ -338,3 +338,250 @@ git reset --hard
 | `git checkout main` | Volta para a branch `main` |
 | `git reset --soft HEAD~1` | Desfaz o último commit e mantém as alterações |
 | `git reset --hard` | Descarta alterações não commitadas |
+
+## 📅 29/12/2026
+
+### Aula 7 – Ignorando arquivos com .gitignore
+
+```bash
+cd aula/repositorio
+touch data.log
+mkdir -p /bin
+touch aula/repositorio/bin/teste.exe
+echo "*.log" > .gitignore
+echo "bin/" >> .gitignore 
+
+~/aula/repositorio main ❯ git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+```
+---
+
+## Aula 8 – Branches: introdução
+
+Uma **branch** é um ponteiro móvel para um commit. Criar uma branch não copia os arquivos do projeto, por isso é uma operação rápida e barata.
+
+- A cada novo commit, a branch atual avança para ele.
+- O **HEAD** indica onde você está, normalmente apontando para a branch atual.
+- A branch principal costuma se chamar `main` (ou `master`, em repositórios mais antigos).
+
+**Para que serve:** desenvolver funcionalidades, corrigir bugs e fazer testes de forma isolada, sem afetar a branch principal.
+
+```text
+          D---E   feature
+         /
+A---B---C---F     main
+```
+
+## Aula 9 – Gerenciamento básico de branches
+
+| Ação | Comando |
+|------|---------|
+| Listar branches locais | `git branch` |
+| Listar locais e remotas | `git branch -a` |
+| Ver o último commit de cada branch | `git branch -v` |
+| Criar uma branch | `git branch feature` |
+| Trocar de branch | `git switch feature` |
+| Criar e já trocar | `git switch -c feature` |
+| Renomear a branch atual | `git branch -m novo-nome` |
+| Listar branches já mescladas na atual | `git branch --merged` |
+| Listar branches ainda não mescladas | `git branch --no-merged` |
+| Excluir uma branch já mesclada | `git branch -d feature` |
+| Forçar a exclusão | `git branch -D feature` |
+| Enviar ao remoto e configurar o upstream | `git push -u origin feature` |
+| Excluir a branch no remoto | `git push origin --delete feature` |
+
+> `git checkout feature` e `git checkout -b feature` são as formas antigas de `git switch` e continuam funcionando.
+
+> `git branch -D` exclui a branch mesmo com commits não mesclados. Confira antes com `git branch --no-merged`.
+
+## Aula 10 – Merge
+
+O **merge** integra o histórico de uma branch em outra. Execute o comando a partir da branch que vai **receber** as alterações:
+
+```bash
+git switch main
+git merge feature
+```
+
+### Tipos de merge
+
+**Fast-forward:** a `main` não teve commits novos desde a criação da branch. O Git apenas avança o ponteiro, sem criar um commit de merge.
+
+```text
+Antes:   A---B (main)---C---D (feature)
+Depois:  A---B---C---D (main, feature)
+```
+
+**Three-way merge:** as duas branches avançaram. O Git compara as duas pontas com o ancestral comum e cria um **commit de merge**, com dois pais.
+
+```text
+          D---E       feature
+         /     \
+A---B---C---F---M     main
+```
+
+Para criar um commit de merge mesmo quando o fast-forward é possível:
+
+```bash
+git merge --no-ff feature
+```
+
+### Resolvendo conflitos
+
+Conflitos ocorrem quando as duas branches alteram o mesmo trecho de um arquivo. O Git marca o ponto:
+
+```text
+<<<<<<< HEAD
+conteúdo da branch atual
+=======
+conteúdo da branch feature
+>>>>>>> feature
+```
+
+1. Veja os arquivos em conflito com `git status`.
+2. Edite cada arquivo, escolha o conteúdo final e remova os marcadores.
+3. Adicione e conclua:
+
+```bash
+git add arquivo.txt
+git commit
+```
+
+Para desistir e voltar ao estado anterior:
+
+```bash
+git merge --abort
+```
+
+## Aula 11 – Rebase
+
+O **rebase** reaplica os commits de uma branch sobre uma nova base, deixando o histórico **linear**, sem commit de merge.
+
+```bash
+git switch feature
+git rebase main
+```
+
+```text
+Antes:
+          D---E       feature
+         /
+A---B---C---F         main
+
+Depois:
+              D'---E' feature
+             /
+A---B---C---F         main
+```
+
+`D'` e `E'` são commits **novos**, com hashes diferentes dos originais. Depois do rebase, a `main` pode receber a branch por fast-forward:
+
+```bash
+git switch main
+git merge feature
+```
+
+### Conflitos no rebase
+
+Os commits são reaplicados um a um, então pode haver conflito em mais de um deles.
+
+```bash
+git add arquivo.txt
+git rebase --continue   # segue para o próximo commit
+git rebase --skip       # descarta o commit atual
+git rebase --abort      # cancela e volta ao estado inicial
+```
+
+### Rebase interativo
+
+Permite reorganizar os commits antes de compartilhá-los:
+
+```bash
+git rebase -i HEAD~3
+```
+
+| Opção | Efeito |
+|-------|--------|
+| `pick` | Mantém o commit |
+| `reword` | Altera a mensagem |
+| `edit` | Pausa para alterar o commit |
+| `squash` | Une ao commit anterior e combina as mensagens |
+| `fixup` | Une ao commit anterior e descarta a mensagem |
+| `drop` | Remove o commit |
+
+> **Regra de ouro:** não faça rebase de commits já compartilhados e usados por outras pessoas, porque ele reescreve o histórico. Se precisar atualizar a sua própria branch no remoto, prefira `git push --force-with-lease` a `git push --force`.
+
+## Aula 12 – Cherry-pick
+
+O **cherry-pick** aplica as alterações de commits específicos na branch atual, sem trazer a branch inteira. O resultado é um commit novo, com outro hash.
+
+```bash
+git log --oneline feature   # localizar o hash do commit
+git switch main
+git cherry-pick a1b2c3d
+```
+
+```text
+          D---E---G   feature
+         /
+A---B---C---F---E'    main   (somente o commit E foi aplicado)
+```
+
+| Ação | Comando |
+|------|---------|
+| Aplicar vários commits | `git cherry-pick hash1 hash2` |
+| Aplicar um intervalo, **sem** incluir o hash1 | `git cherry-pick hash1..hash3` |
+| Aplicar um intervalo, incluindo o hash1 | `git cherry-pick hash1^..hash3` |
+| Aplicar sem criar o commit | `git cherry-pick -n hash` |
+| Registrar o hash de origem na mensagem | `git cherry-pick -x hash` |
+| Continuar após resolver um conflito | `git cherry-pick --continue` |
+| Cancelar | `git cherry-pick --abort` |
+
+**Uso típico:** levar uma correção urgente (hotfix) para uma branch de release sem incluir o restante do desenvolvimento.
+
+> Evite o uso em excesso: a mesma alteração passa a existir em commits diferentes, o que dificulta a leitura do histórico.
+
+---
+
+## Quando usar cada um
+
+| | Merge | Rebase | Cherry-pick |
+|---|-------|--------|-------------|
+| **O que faz** | Une duas branches | Reaplica commits sobre outra base | Copia commits específicos |
+| **Histórico** | Preserva as ramificações | Fica linear | Duplica a alteração em outro commit |
+| **Reescreve commits existentes?** | Não | Sim | Não |
+| **Indicado para** | Integrar branches compartilhadas | Atualizar e limpar uma branch local | Hotfixes e correções pontuais |
+
+## Referências
+
+- [Pro Git (português)](https://git-scm.com/book/pt-br/v2)
+- [Documentação oficial do Git](https://git-scm.com/docs)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

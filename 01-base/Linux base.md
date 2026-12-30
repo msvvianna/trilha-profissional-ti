@@ -4,7 +4,7 @@
 
 ### Aula 1 – Introdução sobre o curso
 
-## 📅 /12/2026
+## 📅 29/12/2026
 
 ### Aula 2 – O que são distribuições?
 
@@ -26,6 +26,8 @@ Sua função é fornecer um ambiente completo e pronto para utilização, facili
 **Exemplos de distribuições:** Red Hat Enterprise Linux (RHEL), Rocky Linux, Ubuntu, Debian e Fedora.
 
 ![Imagem 3](../img/Linux/03.png)
+
+## 📅 /12/2026
 
 ### Aula 3 – CentOS 7
 

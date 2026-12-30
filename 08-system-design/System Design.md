@@ -4,9 +4,11 @@
 
 ### Aula 1 – Introdução ao Curso – Call to Action
 
-## 📅 /12/2026
+## 📅 29/12/2026
 
 ### Aula 2 – Aula Introdutória
+
+## 📅 /12/2026
 
 ### Aula 3 – Protocolos de Redes - Introdução a Protocolos
 

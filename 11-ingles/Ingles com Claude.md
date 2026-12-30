@@ -11,22 +11,24 @@
 - I live in Santo André – São Paulo
 - I work at Claro
 - I’m systems specialist
+
 - Sorry i dont understand
 - Can you repeat please?
 
-## 📅 /12/2026
+## 📅 29/12/2026
 
 ### 2ª aula
 
+- Are you married?
 - I'm married
+- Do you have kids?
 - I have two kids
+- How old are they?
 - My son is twenty-one years old
 - My daughter is twenty years old
 - My wife is forty-nine year old
-- Do you have kids?
-- How old are they?
+
 - No, I don't have kids
-- Are you married?
 - No, I'm not marrided
 
 ## 📅 /12/2026

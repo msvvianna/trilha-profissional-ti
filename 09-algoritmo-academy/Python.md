@@ -43,6 +43,7 @@ jupyter notebook # Para abrir no browser
 - Markdown
 - code
 
+## 📅 29/12/2026
 
 ### Aula 3 – Python Básico: Rodando o codigo
 
@@ -51,8 +52,6 @@ source venv/bin/activate
 echo 'print("Hello World!!!")' > main.py
 python main.py
 ```
-
-## 📅 /12/2026
 
 ### Aula 4 – Python Básico: Tipos basicos de Python
 
@@ -112,4 +111,7 @@ dicionario["idade"]
 49
 ``` 
 
+## 📅 /12/2026
+
+### Aula 6 – 
 
