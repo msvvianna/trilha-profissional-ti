@@ -59,3 +59,7 @@ Dicas: “worked” termina num “t” curtinho (uôrkt). “studied” termina
 Tente contar tudo numa fala só, sem olhar:
 
 “Hello! My name is Marcos. I am from Brazil. I live in Santo André. I work at Claro. I am a systems specialist. I am married. I have two kids. My son is 21 years old, and my daughter is 20. Yesterday I worked and studied technology. Today I studied English. I loved the class!”
+
+
+## 📅 31/12/2026
+
