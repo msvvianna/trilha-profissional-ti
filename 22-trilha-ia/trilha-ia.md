@@ -13,13 +13,14 @@ Diário de estudos da trilha, recomeçada do zero em 26/12/2026.
 |---|---|---|---|---|
 | 01 | 26/12/2026 | `print`, variáveis, tipos, `type()`, f-string | Pods: run, get, describe, logs, exec, YAML, apply, delete | ✅ |
 | 02 | 27/12/2026 | `input()`, conversão de tipos, traceback | Deployments: autocura, scale, rolling update, rollback, ImagePullBackOff | ✅ |
-| 03 | — | Comparações e `if/elif/else` | Services: ClusterIP e NodePort | ⏳ |
+| 03 | 30/12/2026 | Comparações, `if/elif/else`, `and`/`or` | Services: ClusterIP, NodePort, EndpointSlices, troubleshooting | ✅ |
+| 04 | — | Laços `for` e `while` | ConfigMaps e Secrets | ⏳ |
 
 ---
 
-## 📅 28/12/2026
+## Aula 01 — 26/12/2026
 
-### Aula 01 — Preparação do ambiente
+### Preparação do ambiente
 
 ```bash
 cd ~/trilha-profissional-ti-2026/22-trilha-ia
@@ -191,9 +192,9 @@ status: {}
 
 ---
 
-## 📅 29/12/2026
+## Aula 02 — 27/12/2026
 
-### Aula 02 - Revisão da Aula 01
+### Revisão da Aula 01
 
 | Pergunta | Resposta |
 |---|---|
@@ -394,6 +395,222 @@ status: {}
 
 **Regra que derruba na prova:** os labels de `selector.matchLabels` **precisam bater** com `template.metadata.labels`, senão o Deployment é rejeitado.
 
-### Próxima: Aula 03
-- **Python:** comparações e `if/elif/else`.
-- **Kubernetes:** Services — ClusterIP e NodePort, para acessar os pods.
+---
+
+## Aula 03 — 30/12/2026
+
+### Revisão da Aula 02
+
+| Pergunta | Resposta |
+|---|---|
+| O que acontece com `int("40.5")`? | `ValueError: invalid literal for int() with base 10: '40.5'` (para decimal, usar `float()`) |
+| Qual comando volta um Deployment para a versão anterior? | `kubectl rollout undo deployment/<nome>` |
+| Apagar um pod de um Deployment com 3 réplicas? | O ReplicaSet recria outro automaticamente |
+
+### Parte 1: Python — comparações e `if/elif/else`
+
+**Operadores de comparação** (sempre devolvem `True` ou `False`)
+
+| Operador | Significa | Exemplo | Resultado |
+|---|---|---|---|
+| `==` | igual | `4 == 4` | `True` |
+| `!=` | diferente | `4 != 8` | `True` |
+| `>` / `<` | maior / menor | `90 > 80` | `True` |
+| `>=` / `<=` | maior ou igual / menor ou igual | `80 >= 80` | `True` |
+
+`=` **guarda** um valor; `==` **compara**.
+
+**`if`: decidir o que fazer**
+```python
+uso_cpu = 92
+
+if uso_cpu > 90:
+    print("ALERTA: CPU alta")
+print("Fim da verificação")
+```
+- O `:` no fim da linha do `if` é obrigatório.
+- O **recuo de 4 espaços** marca o que está dentro do `if` (o Python usa recuo no lugar de chaves).
+- O último `print` está fora do recuo: roda sempre.
+
+**`if / elif / else`: várias faixas**
+```python
+uso_cpu = 75
+
+if uso_cpu >= 90:
+    print("CRÍTICO")
+elif uso_cpu >= 70:
+    print("ATENÇÃO")
+else:
+    print("OK")
+```
+O Python testa de cima para baixo e para no **primeiro** verdadeiro — a mesma lógica dos triggers do Zabbix.
+
+**Combinar condições**
+
+| Operador | Verdadeiro quando |
+|---|---|
+| `and` | as duas condições são verdadeiras |
+| `or` | pelo menos uma é verdadeira |
+| `not` | inverte o resultado |
+
+**Métodos úteis de texto**
+
+| Método | O que faz | Exemplo |
+|---|---|---|
+| `.strip()` | Remove espaços no começo e no fim | `" Running ".strip()` → `"Running"` |
+| `.lower()` | Converte para minúsculas | `"Running".lower()` → `"running"` |
+
+**Exercícios — `aula03/exercicios.py`**
+```python
+uso_disco = int(input("Digite o uso de disco em %: "))
+uso_cpu = int(input("Digite o uso de cpu em %: "))
+status_pod = input("Digite o status do pod (ex: Running, Pending, CrashLoopBackOff): ").strip()
+cpu = float(input("Digite o uso de CPU em %: "))
+memoria = float(input("Digite o uso de memória em %: "))
+
+# 1. Disco
+if uso_disco > 80:
+    print("Disco quase cheio.")
+else:
+    print("Disco OK.")
+
+# 2. Classificação de CPU
+if uso_cpu >= 90:
+    print("CRITICO")
+elif uso_cpu >= 70:
+    print("ATENÇÃO")
+else:
+    print("OK")
+
+# 3. Status do pod
+if status_pod == "Running":
+    print("Pod saudável")
+else:
+    print(f"Investigar o pod: {status_pod}")
+
+# 4. Decisão de escala
+if cpu > 80 and memoria > 80:
+    print("Escalar o deployment")
+elif cpu > 80 or memoria > 80:
+    print("Monitorar")
+else:
+    print("Tudo normal")
+```
+
+**Pontos de atenção**
+- **Ordem das condições (ex. 4):** o caso mais restrito (`and`) vem primeiro. Se o `or` viesse antes, o caso "as duas acima de 80" nunca chegaria no `and`.
+- **Maiúsculas importam:** `"running" == "Running"` é `False`. Para ignorar: `if status_pod.lower() == "running":`.
+- **Testar os limites:** com disco em **80** exato, o resultado é "Disco OK", porque a condição é `> 80`. Em monitoramento, `>` ou `>=` decide se o alerta dispara — sempre testar o valor exato do limite.
+
+### Parte 2: Kubernetes — Services
+
+**O problema:** os IPs dos pods mudam a cada rollout ou recriação.
+**A solução:** o **Service** dá um **IP fixo e um nome DNS** a um grupo de pods e distribui as conexões entre eles. Ele encontra os pods **pelos labels** (`selector`).
+
+| Tipo | Acesso | Uso |
+|---|---|---|
+| **ClusterIP** (padrão) | Só de dentro do cluster | Comunicação entre aplicações |
+| **NodePort** | De fora, pela porta 30000–32767 de **qualquer** nó | Lab e testes |
+| **LoadBalancer** | IP externo criado pela nuvem | Produção em cloud |
+
+**Comandos**
+
+| Comando | O que faz |
+|---|---|
+| `kubectl expose deployment app --port=80 --name=app-svc` | Cria um Service ClusterIP apontando para os pods do Deployment `app` |
+| `kubectl get svc app-svc` | Mostra o IP fixo (CLUSTER-IP) e a porta |
+| `kubectl get endpointslices -l kubernetes.io/service-name=app-svc` | Lista os IPs dos pods por trás do Service |
+| `kubectl run teste --image=busybox --rm -it --restart=Never -- wget -qO- app-svc` | Testa o Service pelo nome, de dentro do cluster (`--rm` apaga o pod ao sair) |
+| `kubectl expose deployment app --type=NodePort --port=80 --name=app-np` | Cria um NodePort (porta 3xxxx aberta em todos os nós) |
+| `kubectl create service clusterip errado --tcp=80:80` | Cria um Service com selector `app: errado` (o próprio nome) |
+| `kubectl describe svc errado \| grep Selector` | Mostra o selector do Service |
+| `kubectl get pods --show-labels` | Mostra os labels dos pods (para comparar com o selector) |
+| `kubectl delete svc app-svc app-np errado` | Apaga os Services |
+
+**DNS do cluster:** o CoreDNS resolve `app-svc` dentro do mesmo namespace. Nome completo: `app-svc.default.svc.cluster.local`.
+
+**Exercícios**
+
+**1. NodePort acessado do PC por qualquer nó**
+```bash
+curl http://192.168.122.211:31681                     # cp1
+curl -s http://192.168.122.2:31681 | grep title       # w1
+curl -s http://192.168.122.164:31681 | grep title     # w2
+```
+```html
+<title>Welcome to nginx!</title>
+```
+**Por que funciona até no cp1, sem pod do app?** O **kube-proxy** roda em todos os nós e abre a porta 31681 em cada um. A requisição que chega num nó sem pod é encaminhada pela rede do Calico até um pod em outro nó. Qualquer nó serve de porta de entrada; em produção, um balanceador externo distribui entre os nós.
+
+**2. Escalar e ver os endpoints mudarem**
+```bash
+kubectl scale deployment app --replicas=2
+kubectl get endpointslices -l kubernetes.io/service-name=app-svc
+kubectl get deploy,rs
+```
+```
+NAME            ADDRESSTYPE   PORTS   ENDPOINTS                     AGE
+app-svc-pl9w5   IPv4          80      10.244.80.210,10.244.80.209   6m46s
+
+NAME                             DESIRED   CURRENT   READY   AGE
+replicaset.apps/app-5b958cb588   0         0         0       3d9h
+replicaset.apps/app-677dd556b5   2         2         2       3d9h
+replicaset.apps/app-786bbc6f44   0         0         0       3d9h
+```
+- O Service se atualiza sozinho: só 2 IPs agora, ambos `10.244.80.x` (pods no w2).
+- Os 3 ReplicaSets são o histórico de versões da Aula 02; só o `677dd556b5` está ativo.
+
+**3. Troubleshooting: Service sem endpoints**
+```bash
+kubectl create service clusterip errado --tcp=80:80
+kubectl get endpointslices -l kubernetes.io/service-name=errado
+kubectl run teste --image=busybox --rm -it --restart=Never -- wget -qO- -T 3 errado
+```
+```
+NAME           ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+errado-xkkmn   IPv4          <unset>   <unset>     0s
+
+wget: can't connect to remote host (10.104.45.188): Connection refused
+```
+- **Endpoints `<unset>`:** o Service existe, mas não tem nenhum pod por trás.
+- **Causa:** o selector é `app: errado` e nenhum pod tem esse label.
+- **`Connection refused`:** sem endpoints, o kube-proxy recusa a conexão na hora (diferente de timeout).
+
+**Roteiro de troubleshooting de Service:**
+1. Service não responde → olhar os **endpoints**.
+2. Endpoints vazios → comparar o **selector** do Service (`describe svc`) com os **labels** dos pods (`get pods --show-labels`).
+3. Endpoints preenchidos e ainda falha → conferir o **targetPort** (porta em que o container realmente escuta).
+
+**4. YAML de um Service: `port` e `targetPort`**
+```bash
+kubectl expose deployment app --port=80 --target-port=8080 --dry-run=client -o yaml
+```
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: app
+  name: app
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: app
+status:
+  loadBalancer: {}
+```
+
+| Campo | Significado |
+|---|---|
+| `port: 80` | Porta **do Service** — a que os clientes chamam (`app-svc:80`) |
+| `targetPort: 8080` | Porta **do container** — para onde o Service encaminha |
+| `selector: app: app` | Quais pods recebem o tráfego |
+
+**Bug clássico:** o nginx escuta na **80**; com `targetPort: 8080` o tráfego iria para uma porta sem ninguém escutando. Os endpoints aparecem normalmente, mas a conexão falha.
+
+### Próxima: Aula 04
+- **Python:** laços com `for` e `while`.
+- **Kubernetes:** ConfigMaps e Secrets — configuração fora da imagem.

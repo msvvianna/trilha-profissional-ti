@@ -563,7 +563,252 @@ A---B---C---F---E'    main   (somente o commit E foi aplicado)
 - [Pro Git (português)](https://git-scm.com/book/pt-br/v2)
 - [Documentação oficial do Git](https://git-scm.com/docs)
 
+## 📅 30/12/2026
 
+### Aula 13 – Git tag
+
+Tag é um nome fixo que aponta para um commit específico. Serve para marcar versões (`v1.0.0`). Diferente da branch, ela não avança com novos commits.
+
+| Tipo | O que guarda | Quando usar |
+|---|---|---|
+| Leve | Só o nome e o commit | Marcação pessoal ou temporária |
+| Anotada (`-a`) | Autor, data e mensagem | Releases (recomendada) |
+
+**Exemplo**
+
+```bash
+# Criar tag anotada no commit atual
+git tag -a v1.0.0 -m "Primeira versão estável"
+
+# Criar tag em um commit antigo
+git tag -a v0.9.0 a1b2c3d -m "Versão beta"
+
+# Listar e ver detalhes
+git tag
+git show v1.0.0
+
+# Enviar ao remoto (o git push comum não envia tags novas)
+git push origin v1.0.0     # uma tag
+git push origin --tags     # todas
+
+# Apagar
+git tag -d v1.0.0                  # local
+git push origin --delete v1.0.0    # remoto
+```
+
+> **Versionamento semântico:** em `v1.4.2`, 1 = mudança incompatível, 4 = nova funcionalidade, 2 = correção.
+
+---
+
+### Aula 14 – Repositório local e remoto: introdução
+
+- **Local:** fica na sua máquina, com o histórico completo. Commits funcionam sem internet.
+- **Remoto:** fica em um servidor (GitHub, GitLab, Bitbucket). Serve para compartilhar o código e manter uma cópia fora da máquina.
+- **`origin`:** nome padrão dado ao remoto principal.
+
+```text
+Diretório de trabalho --git add--> Staging --git commit--> Repo local --git push--> Repo remoto
+                                                           Repo local <--git fetch-- Repo remoto
+Diretório de trabalho <------------- git pull (fetch + integração) ------------- Repo remoto
+```
+
+| Comando | Função |
+|---|---|
+| `git clone` | Copia um repositório remoto para a máquina |
+| `git push` | Envia commits locais ao remoto |
+| `git fetch` | Baixa as novidades sem alterar seus arquivos |
+| `git pull` | Baixa e integra as novidades na branch atual |
+
+**Exemplo**
+
+```bash
+git remote -v
+# origin  git@github.com:usuario/projeto.git (fetch)
+# origin  git@github.com:usuario/projeto.git (push)
+```
+
+---
+
+### Aula 15 – Criando seu repositório no GitHub
+
+1. Acesse o GitHub e clique em **+ > New repository**.
+2. Informe o nome, por exemplo `meu-projeto`.
+3. Escolha **Public** (todos veem) ou **Private** (só convidados).
+4. Se você **já tem um projeto local**, não marque README, `.gitignore` nem licença. Isso evita históricos divergentes no primeiro push.
+5. Clique em **Create repository**.
+
+**Autenticação:** o GitHub não aceita a senha da conta no `git push`. Use chave SSH ou um Personal Access Token (HTTPS).
+
+**Exemplo: configurar a chave SSH**
+
+```bash
+# Gerar a chave
+ssh-keygen -t ed25519 -C "seu-email@exemplo.com"
+
+# Exibir a chave pública
+cat ~/.ssh/id_ed25519.pub
+# Copie e cole em: GitHub > Settings > SSH and GPG keys > New SSH key
+
+# Testar
+ssh -T git@github.com
+# Hi usuario! You've successfully authenticated...
+```
+
+> Compartilhe somente o arquivo `.pub`. A chave privada (`id_ed25519`) nunca sai da sua máquina.
+
+---
+
+### Aula 16 – Adicionando seu repositório local no GitHub
+
+Conecta um projeto que já existe na sua máquina ao repositório vazio criado na aula 15.
+
+**Exemplo**
+
+```bash
+cd meu-projeto
+
+# Se ainda não for um repositório Git
+git init
+git add .
+git commit -m "Primeiro commit"
+
+# Renomear a branch atual para main
+git branch -M main
+
+# Vincular ao GitHub
+git remote add origin git@github.com:usuario/meu-projeto.git
+
+# Enviar e associar a branch local à remota
+git push -u origin main
+```
+
+O `-u` só é necessário no primeiro envio da branch. Depois, basta `git push` ou `git pull`.
+
+**Erros comuns**
+
+| Erro | Solução |
+|---|---|
+| `remote origin already exists` | `git remote set-url origin <url>` |
+| `Permission denied (publickey)` | Cadastrar a chave SSH no GitHub (aula 15) |
+| `src refspec main does not match any` | Fazer um commit antes ou conferir o nome da branch |
+
+> Antes do `git add .`, coloque senhas, `.env` e chaves no `.gitignore`.
+
+---
+
+### Aula 17 – Trabalhando com repositório remoto
+
+Rotina: atualizar, criar branch, commitar, enviar e abrir um Pull Request.
+
+**Exemplo**
+
+```bash
+# 1. Obter o projeto (só na primeira vez)
+git clone git@github.com:usuario/meu-projeto.git
+cd meu-projeto
+
+# 2. Atualizar a main
+git switch main
+git pull
+
+# 3. Criar uma branch para a tarefa
+git switch -c feature/backup
+
+# 4. Alterar, commitar e enviar
+git add backup.sh
+git commit -m "Adiciona script de backup"
+git push -u origin feature/backup
+
+# 5. Abrir o Pull Request no GitHub e fazer o merge
+
+# 6. Limpar depois do merge
+git switch main
+git pull
+git branch -d feature/backup
+git push origin --delete feature/backup
+```
+
+**Ver as novidades antes de integrar**
+
+```bash
+git fetch
+git log --oneline main..origin/main   # commits que faltam na sua main
+git pull
+```
+
+> **Push rejeitado (`fetch first` / `non-fast-forward`):** o remoto tem commits que você não tem. Rode `git pull` e depois `git push`. Evite `--force` em branch compartilhada, pois pode apagar o trabalho de outras pessoas.
+
+---
+
+### Aula 18 – Lidando com conflito
+
+O conflito ocorre quando duas branches alteram o mesmo trecho de um arquivo, ou quando uma edita o arquivo e a outra o apaga. O Git pausa a integração e deixa a decisão com você.
+
+**Exemplo**
+
+A `main` mudou a porta para 8080 e a `feature/porta` mudou para 9090:
+
+```bash
+git switch main
+git merge feature/porta
+# CONFLICT (content): Merge conflict in app.conf
+# Automatic merge failed; fix conflicts and then commit the result.
+```
+
+O arquivo fica assim:
+
+```text
+<<<<<<< HEAD
+porta=8080
+=======
+porta=9090
+>>>>>>> feature/porta
+```
+
+- Entre `<<<<<<< HEAD` e `=======`: versão da branch atual (`main`).
+- Entre `=======` e `>>>>>>>`: versão da branch que está entrando.
+
+**Como resolver**
+
+```bash
+# 1. Ver os arquivos em conflito
+git status
+
+# 2. Editar o arquivo: manter o conteúdo correto e apagar os marcadores
+#    Resultado: porta=9090
+
+# 3. Marcar como resolvido e concluir
+git add app.conf
+git commit -m "Resolve conflito de porta"
+
+# 4. Enviar
+git push
+```
+
+**Atalhos**
+
+```bash
+git merge --abort                # desiste e volta ao estado anterior
+git checkout --ours app.conf     # fica com a versão da branch atual
+git checkout --theirs app.conf   # fica com a versão que está entrando
+```
+
+Depois de `--ours` ou `--theirs`, ainda é preciso `git add` e `git commit`.
+
+> **Para reduzir conflitos:** faça `git pull` com frequência, use branches curtas e commits pequenos.
+
+---
+
+## Resumo rápido
+
+| Aula | Comando principal |
+|---|---|
+| 13 – Tag | `git tag -a v1.0.0 -m "mensagem"` |
+| 14 – Local e remoto | `git remote -v` |
+| 15 – Criar no GitHub | `ssh -T git@github.com` |
+| 16 – Vincular o local | `git remote add origin <url>` e `git push -u origin main` |
+| 17 – Trabalho remoto | `git pull`, `git switch -c <branch>`, `git push` |
+| 18 – Conflito | Editar, `git add`, `git commit` |
 
 
 

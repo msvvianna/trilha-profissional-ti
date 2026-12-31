@@ -27,57 +27,97 @@ Sua função é fornecer um ambiente completo e pronto para utilização, facili
 
 ![Imagem 3](../img/Linux/03.png)
 
-## 📅 /12/2026
+## 📅 30/12/2026
 
 ### Aula 3 – CentOS 7
 
-### Aula 4 – Aviso
+### CentOS descontinuado (EOL)
 
-#### Avisos – CentOS 7
+O CentOS foi descontinuado, mas ainda é amplamente utilizado em ambientes corporativos e continuará funcionando por algum tempo.
 
-**CentOS descontinuado**
+**Você pode continuar utilizando o CentOS durante o treinamento**, sem maiores problemas. Os conhecimentos apresentados são aplicáveis a praticamente qualquer distribuição Linux, especialmente às distribuições baseadas em Red Hat.
 
-O CentOS foi descontinuado, mas ainda é amplamente utilizado nas empresas e vai continuar funcionando por um bom tempo. Você pode seguir utilizando o CentOS ao longo do treinamento sem maiores problemas, é um conhecimento geral que pode ser aplicado em praticamente qualquer distribuição Linux.
+> **Observação:** O CentOS 7 encerrou seu ciclo de vida (End of Life - EOL) em 30/06/2024 e não recebe mais atualizações oficiais de segurança.
 
-**Rocky Linux**
+## Rocky Linux
 
-Caso você queira utilizar um sistema mais recente, é recomendado qualquer outro Red Hat-like, como por exemplo o Rocky Linux:
+Caso prefira utilizar um sistema mais recente e com suporte ativo, recomendo uma distribuição compatível com Red Hat Enterprise Linux (RHEL), como o Rocky Linux.
 
-- [Download Rocky Linux](https://rockylinux.org/download)
+- [**Download Rocky Linux**](https://rockylinux.org/download)
 
-**Download do CentOS 7**
+## Download do CentOS 7
 
-Alguns repositórios foram descontinuados para baixar as ISOs do CentOS 7. A recomendação é o FTP da Unicamp, que segue funcionando sem maiores problemas.
+Alguns repositórios oficiais foram descontinuados, dificultando o download das imagens ISO do CentOS 7.
 
-- Download CentOS 7 – FTP da Unicamp
+Uma alternativa é utilizar o FTP da Unicamp, que disponibiliza as imagens ISO:
 
-#### ERRO: `Could not resolve host: mirrorlist.centos.org`
+- [**Download CentOS 7 - FTP Unicamp**](https://ftp.unicamp.br/pub/centos/7/isos/x86_64/)
 
-Ao rodar qualquer interação com o `yum`, você pode encontrar o erro abaixo:
+## Corrigindo o erro: Could not resolve host: mirrorlist.centos.org
 
-```console
+Ao executar comandos utilizando o `yum` em uma instalação limpa do CentOS 7, você poderá encontrar o seguinte erro:
+
+### Mensagem de erro
+
+```bash
 [root@localhost yum.repos.d]# yum update
+
 Loaded plugins: fastestmirror
 Loading mirror speeds from cached hostfile
-Could not retrieve mirrorlist http://mirrorlist.centos.org/?release=7&arch=x86_64&repo=os&infra=stock error was
+
+Could not retrieve mirrorlist
+http://mirrorlist.centos.org/?release=7&arch=x86_64&repo=os&infra=stock
+
+error was
 14: curl#6 - "Could not resolve host: mirrorlist.centos.org; Unknown error"
 
-One of the configured repositories failed (Unknown), and yum doesn't have enough cached data to continue. At this point the only safe thing yum can do is fail. There are a few ways to work "fix" this:
+One of the configured repositories failed (Unknown),
+and yum doesn't have enough cached data to continue.
 ```
-### Aula 5 – Instalação do CentOS 7
 
-- https://vault.centos.org/7.9.2009/isos/x86_64/
+### Causa do problema
+
+Esse problema ocorre porque os endereços antigos dos repositórios e servidores de mirrors do CentOS 7 foram descontinuados.
+
+Para solucionar, podemos alterar os arquivos de configuração dos repositórios (`.repo`), substituindo os endereços antigos pelos repositórios mantidos no **CentOS Vault**.
+
+### Solução
+
+Execute os comandos abaixo em um terminal com privilégios de `root`:
+
+```bash
+# 1. Substituir mirror.centos.org por vault.centos.org
+sed -i 's/mirror.centos.org/vault.centos.org/g' /etc/yum.repos.d/*
+
+# 2. Habilitar as configurações de baseurl
+sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
+
+# 3. Desabilitar as configurações de mirrorlist
+sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
+```
+
+### Validando a configuração
+
+Após executar os comandos, limpe o cache do `yum` e atualize os metadados dos repositórios:
+
+```bash
+yum clean all
+yum makecache
+yum update
+```
+
+Se tudo estiver configurado corretamente, o `yum` voltará a utilizar os repositórios disponíveis no CentOS Vault.
+
+> **Importante:** O CentOS Vault disponibiliza pacotes históricos, mas não fornece atualizações de segurança. Para ambientes de produção, considere migrar para Rocky Linux ou outra distribuição com suporte ativo.
+
+## 📅 /12/2026
+
+### Aula 4 – Aviso
+
+### Aula 5 – Instalação do CentOS 7
 
 ### Aula 6 – Instalação CentOS 7 - ATUALIZADO
 
-Isso ocorre em uma instalação limpa do CentOS 7, e a razão é que essa URL de mirrors foi descontinuada, mas você pode usar URLs alternativas. Copie e cole os comandos abaixo em um terminal com usuário root:
-
-```bash
-sed -i 's/mirror.centos.org/vault.centos.org/g' /etc/yum.repos.d/*
-sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
-sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
-```
 ### Aula 7 – Instalação do Rocky Linux
 
-- https://rockylinux.org/pt-BR/download
 
