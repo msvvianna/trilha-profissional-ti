@@ -11,7 +11,7 @@
 
 ---
 
-## 📅 28/12/2026
+## 📅 29/12/2026
 
 ### 🚀 Aula 1 – Introdução ao Curso – Call to Action
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 📅 29/12/2026
+## 📅 30/12/2026
 
 ### 🧭 Aula 2 – Aula Introdutória
 
@@ -69,7 +69,7 @@ O **cache** é o balcão com os pratos mais pedidos já à mão. Se o link não 
 
 ---
 
-## 📅 30/12/2026
+## 📅 31/12/2026
 
 ### 🤝 Aula 3 – Protocolos de Redes – Introdução a Protocolos
 
@@ -102,7 +102,7 @@ Cliente  → ACK      "Ouço. Vamos lá!"
 
 ---
 
-## 📅 31/12/2026
+## 📅 01/01/2027
 
 ### 🎂 Aula 4 – Protocolos de Rede – Introdução ao Modelo OSI
 

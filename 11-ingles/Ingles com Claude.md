@@ -1,6 +1,6 @@
 # Inglês
 
-## 📅 28/12/2026
+## 📅 29/12/2026
 
 ### Aula 1: Se apresentar
 
@@ -13,7 +13,7 @@
 
 Dica: não esqueça o “a” antes da profissão.
 
-## 📅 29/12/2026
+## 📅 30/12/2026
 
 ### Aula 2: Falar da família
 
@@ -32,7 +32,7 @@ Dica: não esqueça o “a” antes da profissão.
 
 Dica: para idade, use o verbo “ser” (is, am), nunca “ter”. Diga “My son is 21”, e não “My son has 21”.
 
-## 📅 30/12/2026
+## 📅 31/12/2026
 
 ### Aula 3: Falar do passado e do dia a dia
 
@@ -61,5 +61,5 @@ Tente contar tudo numa fala só, sem olhar:
 “Hello! My name is Marcos. I am from Brazil. I live in Santo André. I work at Claro. I am a systems specialist. I am married. I have two kids. My son is 21 years old, and my daughter is 20. Yesterday I worked and studied technology. Today I studied English. I loved the class!”
 
 
-## 📅 31/12/2026
+## 📅 01/01/2027
 

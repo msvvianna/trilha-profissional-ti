@@ -13,7 +13,7 @@
 
 ---
 
-## 📅 28/12/2026
+## 📅 29/12/2026
 
 ### Aula 1 – Introdução do Módulo
 
@@ -129,7 +129,7 @@ git commit --amend -m "Adiciona farinha ao bolo"   # corrige a última legenda
 
 ---
 
-## 📅 29/12/2026
+## 📅 30/12/2026
 
 ### Aula 7 – Ignorando arquivos com .gitignore
 
@@ -266,7 +266,7 @@ ls                              # tem cereja.txt, não tem pimenta.txt
 
 ---
 
-## 📅 30/12/2026
+## 📅 31/12/2026
 
 ### Aula 13 – Git tag
 
@@ -392,7 +392,7 @@ git push
 
 ---
 
-## 📅 31/12/2026
+## 📅 01/01/2026
 
 ### Aula 19 – Git fetch
 

@@ -1,6 +1,6 @@
 # Containers: Docker
 
-## 📅 28/12/2026
+## 📅 29/12/2026
 
 ### Aula 1 – Apresentação
 
@@ -8,7 +8,7 @@
 
 ![Imagem 1](../img/Docker/02.png)
 
-## 📅 29/12/2026
+## 📅 30/12/2026
 
 ### Aula 2 – Introdução ao Docker
 
@@ -18,20 +18,20 @@
 
 ![Imagem 1](../img/Docker/05.png)
 
-## 📅 30/12/2026
+## 📅 31/12/2026
 
 ### Aula 3 – Comandos a serem utilizados
 
 **Vide comandos em docker-comandos.md**
 
-## 📅 31/12/2026
+## 📅 01/01/2027
 
 ### Aula 4 – Instalação do docker Engine e docker desktop
 
 ![Imagem 1](../img/Docker/06.png)
 
 
-## 📅 01/01/2027
+## 📅 02/01/2027
 
 ### Aula 5 – Instalação do docker no Linux (Alma Linux 10)
 

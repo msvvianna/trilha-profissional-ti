@@ -1,6 +1,6 @@
 # Linux
 
-## 📅 28/12/2026
+## 📅 29/12/2026
 
 ### Aula 1 – Introdução sobre o curso
 
@@ -31,7 +31,7 @@ uname -r    # qual é a versão do kernel?
 
 ---
 
-## 📅 29/12/2026
+## 📅 30/12/2026
 
 ### Aula 2 – O que são distribuições?
 
@@ -61,7 +61,7 @@ sudo apt install tree   # família Debian
 
 ---
 
-## 📅 30/12/2026
+## 📅 31/12/2026
 
 ### Aula 3 – CentOS 7
 
@@ -97,7 +97,7 @@ systemctl status httpd
 
 ---
 
-## 📅 31/12/2026
+## 📅 01/01/2027
 
 ### Aula 4 – CentOS 8 e 9
 

@@ -1,8 +1,8 @@
 # Trilha IA — AI Platform Engineer → AI Engineer/FDE
 
-Diário de estudos da trilha, recomeçada do zero em 28/12/2026.
+Diário de estudos da trilha, recomeçada do zero em 29/12/2026.
 
-- **Fase 1: AI Platform Engineer** — 28/12/2026 → 19/08/2027
+- **Fase 1: AI Platform Engineer** — 29/12/2026 → 19/08/2027
 - **Fase 2: AI Engineer + FDE** — 20/08/2027 → 11/05/2028
 - **Ritmo:** 1h30 por dia, 7 dias por semana · Inglês: 30 min por dia
 - **Certificações:** CKA (03/2027) · AWS SAA (06/2027) · AWS MLA (08/2027) · AWS GenAI Developer (01/2028)
@@ -11,13 +11,13 @@ Diário de estudos da trilha, recomeçada do zero em 28/12/2026.
 
 | Aula | Data | Python | Kubernetes | Status |
 |---|---|---|---|---|
-| 01 | 28/12/2026 | `print`, variáveis, tipos, `type()`, f-string | Pods: run, get, describe, logs, exec, YAML, apply, delete | ✅ |
-| 02 | 27/12/2026 | `input()`, conversão de tipos, traceback | Deployments: autocura, scale, rolling update, rollback, ImagePullBackOff | ✅ |
-| 03 | 30/12/2026 | Comparações, `if/elif/else`, `and`/`or` | Services: ClusterIP, NodePort, EndpointSlices, troubleshooting | ✅ |
-| 04 | 31/12/2026 | Laços `for` e `while`, contador, acumulador | ConfigMaps, Secrets, `wait`, `patch`, troubleshooting de rede (Docker × libvirt) | ✅ |
+| 01 | 29/12/2026 | `print`, variáveis, tipos, `type()`, f-string | Pods: run, get, describe, logs, exec, YAML, apply, delete | ✅ |
+| 02 | 30/12/2026 | `input()`, conversão de tipos, traceback | Deployments: autocura, scale, rolling update, rollback, ImagePullBackOff | ✅ |
+| 03 | 31/12/2026 | Comparações, `if/elif/else`, `and`/`or` | Services: ClusterIP, NodePort, EndpointSlices, troubleshooting | ✅ |
+| 04 | 01/01/2027 | Laços `for` e `while`, contador, acumulador | ConfigMaps, Secrets, `wait`, `patch`, troubleshooting de rede (Docker × libvirt) | ✅ |
 | 05 | — | Listas e dicionários a fundo | Namespaces e Resources (CPU/memória) | ⏳ |
 
-### 📅 28/12/2026
+### 📅 29/12/2026
 
 ### Aula 01 - Preparação do ambiente
 
@@ -191,7 +191,7 @@ status: {}
 
 ---
 
-## 📅 29/12/2026
+## 📅 30/12/2026
 
 ### Aula 02 — Revisão da Aula 01
 
@@ -394,7 +394,7 @@ status: {}
 
 **Regra que derruba na prova:** os labels de `selector.matchLabels` **precisam bater** com `template.metadata.labels`, senão o Deployment é rejeitado.
 
-## 📅 30/12/2026
+## 📅 31/12/2026
 
 ### Aula 03 - Revisão da Aula 02
 
@@ -610,7 +610,7 @@ status:
 
 ---
 
-## 📅 31/12/2026
+## 📅 01/01/2027
 
 ### Aula 04 — Revisão da Aula 03
 

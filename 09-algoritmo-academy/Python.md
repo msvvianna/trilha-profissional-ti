@@ -11,7 +11,7 @@ Cada aula vira uma parte da rotina de uma pizzaria. Em cada uma: **a ideia**, **
 
 ---
 
-## 📅 28/12/2026: Montando a cozinha
+## 📅 29/12/2026: Montando a cozinha
 
 ### Aula 0 – Introdução ao curso
 
@@ -76,7 +76,7 @@ print(f"Saindo uma {sabor}!")  # Saindo uma Calabresa!
 
 ---
 
-## 📅 29/12/2026: Ligando o forno
+## 📅 30/12/2026: Ligando o forno
 
 ### Aula 3 – Python Básico: Rodando o código
 
@@ -155,7 +155,7 @@ print(len(sabores))         # 3 (a Calabresa repetida sumiu)
 
 ---
 
-## 📅 30/12/2026: Decidir, repetir e criar receitas
+## 📅 31/12/2026: Decidir, repetir e criar receitas
 
 ### Aula 6 – Uso de `if`, `elif` e `else`
 
@@ -224,7 +224,7 @@ print(calcular_preco(40, tamanho="grande"))  # 55
 
 ---
 
-## 📅 31/12/2026: Truques de pizzaiolo
+## 📅 01/01/2027: Truques de pizzaiolo
 
 ### Aula 9 – Args e kwargs
 
@@ -290,9 +290,7 @@ idade = [49, 49, 21, 20]
 dicionario = {k:v for k,v in zip(nome,idade)}
 dicionario
 
-
 ```
-
 
 > Se a linha ficou difícil de ler, volte para o `for` tradicional.
 
