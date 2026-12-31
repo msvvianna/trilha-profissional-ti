@@ -1,8 +1,8 @@
 # Trilha IA — AI Platform Engineer → AI Engineer/FDE
 
-Diário de estudos da trilha, recomeçada do zero em 26/12/2026.
+Diário de estudos da trilha, recomeçada do zero em 28/12/2026.
 
-- **Fase 1: AI Platform Engineer** — 26/12/2026 → 19/08/2027
+- **Fase 1: AI Platform Engineer** — 28/12/2026 → 19/08/2027
 - **Fase 2: AI Engineer + FDE** — 20/08/2027 → 11/05/2028
 - **Ritmo:** 1h30 por dia, 7 dias por semana · Inglês: 30 min por dia
 - **Certificações:** CKA (03/2027) · AWS SAA (06/2027) · AWS MLA (08/2027) · AWS GenAI Developer (01/2028)
@@ -11,16 +11,15 @@ Diário de estudos da trilha, recomeçada do zero em 26/12/2026.
 
 | Aula | Data | Python | Kubernetes | Status |
 |---|---|---|---|---|
-| 01 | 26/12/2026 | `print`, variáveis, tipos, `type()`, f-string | Pods: run, get, describe, logs, exec, YAML, apply, delete | ✅ |
+| 01 | 28/12/2026 | `print`, variáveis, tipos, `type()`, f-string | Pods: run, get, describe, logs, exec, YAML, apply, delete | ✅ |
 | 02 | 27/12/2026 | `input()`, conversão de tipos, traceback | Deployments: autocura, scale, rolling update, rollback, ImagePullBackOff | ✅ |
 | 03 | 30/12/2026 | Comparações, `if/elif/else`, `and`/`or` | Services: ClusterIP, NodePort, EndpointSlices, troubleshooting | ✅ |
-| 04 | — | Laços `for` e `while` | ConfigMaps e Secrets | ⏳ |
+| 04 | 31/12/2026 | Laços `for` e `while`, contador, acumulador | ConfigMaps, Secrets, `wait`, `patch`, troubleshooting de rede (Docker × libvirt) | ✅ |
+| 05 | — | Listas e dicionários a fundo | Namespaces e Resources (CPU/memória) | ⏳ |
 
----
+### 📅 28/12/2026
 
-## Aula 01 — 26/12/2026
-
-### Preparação do ambiente
+### Aula 01 - Preparação do ambiente
 
 ```bash
 cd ~/trilha-profissional-ti-2026/22-trilha-ia
@@ -192,9 +191,9 @@ status: {}
 
 ---
 
-## Aula 02 — 27/12/2026
+## 📅 29/12/2026
 
-### Revisão da Aula 01
+### Aula 02 — Revisão da Aula 01
 
 | Pergunta | Resposta |
 |---|---|
@@ -395,11 +394,9 @@ status: {}
 
 **Regra que derruba na prova:** os labels de `selector.matchLabels` **precisam bater** com `template.metadata.labels`, senão o Deployment é rejeitado.
 
----
+## 📅 30/12/2026
 
-## Aula 03 — 30/12/2026
-
-### Revisão da Aula 02
+### Aula 03 - Revisão da Aula 02
 
 | Pergunta | Resposta |
 |---|---|
@@ -611,6 +608,327 @@ status:
 
 **Bug clássico:** o nginx escuta na **80**; com `targetPort: 8080` o tráfego iria para uma porta sem ninguém escutando. Os endpoints aparecem normalmente, mas a conexão falha.
 
-### Próxima: Aula 04
-- **Python:** laços com `for` e `while`.
-- **Kubernetes:** ConfigMaps e Secrets — configuração fora da imagem.
+---
+
+## 📅 31/12/2026
+
+### Aula 04 — Revisão da Aula 03
+
+| Pergunta | Resposta |
+|---|---|
+| Diferença entre `=` e `==`? | `=` atribui um valor a uma variável; `==` compara dois valores e devolve `True` ou `False` |
+| Service sem resposta e endpoints vazios? | O selector do Service não encontra pods com os labels correspondentes |
+| O que é o `targetPort`? | A porta em que a aplicação escuta dentro do pod |
+
+### Parte 1: Python — laços `for` e `while`
+
+**Para que serve um laço:** repetir uma ação sem copiar código.
+
+**`for` com uma lista**
+```python
+nos = ["cp1", "w1", "w2"]
+
+for no in nos:
+    print(f"Verificando {no}...")
+```
+A cada volta, `no` recebe o próximo item. O recuo marca o que se repete.
+
+**`for` com `range()`**
+
+| Código | Gera |
+|---|---|
+| `range(3)` | 0, 1, 2 (começa em 0 e para **antes** do 3) |
+| `range(1, 4)` | 1, 2, 3 |
+
+**`while`: repete enquanto a condição for verdadeira**
+```python
+tentativas = 1
+
+while tentativas <= 3:
+    print(f"Tentando conectar... ({tentativas}/3)")
+    tentativas += 1
+
+print("Fim das tentativas")
+```
+Sem o `tentativas += 1`, a condição nunca fica falsa e o laço roda para sempre (sair com **Ctrl+C**).
+
+**Padrões úteis**
+
+| Padrão | Exemplo | Para quê |
+|---|---|---|
+| `for` + `if` | classificar cada item da lista | alertas por item |
+| Contador | `contador = 0` → `contador += 1` | contar quantos itens atendem a uma condição |
+| Acumulador | `total = 0` → `total += valor` | somar valores |
+| `x += 1` | o mesmo que `x = x + 1` | atalho |
+| `len(lista)` | quantidade de itens | média, limites |
+| `sum(lista)` | soma pronta dos itens | atalho do acumulador |
+
+**Exercícios — `aula04/exercicios.py`**
+```python
+servidores = ["cp1", "w1", "w2", "db01"]
+discos = [55, 83, 91, 40, 78]
+
+# 1. Percorrer a lista
+for servidor in servidores:
+    print(f"Servidor: {servidor}")
+
+# 2. range()
+for i in range(5):
+    print(f"Backup {i + 1} de 5")
+
+# 3. Classificar e contar
+contador = 0
+for disco in discos:
+    if disco > 80:
+        print("ALERTA")
+        contador += 1
+    else:
+        print("OK")
+print(f"Total de discos com alerta: {contador}")
+
+# 4. Média
+media = sum(discos) / len(discos)
+print(f"Média de espaço em disco: {media:.1f}")
+
+# 5. Retry com while
+tentativas = 0
+resposta = input("A Conexão esta OK? (s/n):")
+while resposta.lower() == "n" and tentativas < 2:
+    tentativas += 1
+    resposta = input("A Conexão esta OK? (s/n):")
+
+print("Conexão OK!") if resposta.lower() == "s" else print("Falhou após 3 tentativas!")
+```
+
+**Saída (caminho de falha)**
+```
+Servidor: cp1
+Servidor: w1
+Servidor: w2
+Servidor: db01
+Backup 1 de 5
+Backup 2 de 5
+Backup 3 de 5
+Backup 4 de 5
+Backup 5 de 5
+OK
+ALERTA
+ALERTA
+OK
+OK
+Total de discos com alerta: 2
+Média de espaço em disco: 69.4
+A Conexão esta OK? (s/n):n
+A Conexão esta OK? (s/n):n
+A Conexão esta OK? (s/n):n
+Falhou após 3 tentativas!
+```
+
+**Melhorias sugeridas**
+- **Ex. 2:** sem conta, com `for i in range(1, 6):`.
+- **Ex. 3:** dizer **qual** disco está em alerta: `print(f"{disco}% -> ALERTA")`.
+- **Ex. 4:** treinar também o acumulador manual (o padrão aparece quando não há função pronta):
+  ```python
+  total = 0
+  for disco in discos:
+      total += disco
+  media = total / len(discos)
+  ```
+- **Ex. 5:** `tentativas = 1` com `< 3` deixa o número do código igual ao da mensagem. Na última linha, preferir um `if/else` normal ou uma condição dentro de um único print:
+  ```python
+  print("Conexão OK!" if resposta.lower() == "s" else "Falhou após 3 tentativas!")
+  ```
+
+### Parte 2: Kubernetes — ConfigMaps e Secrets
+
+**Por quê:** configuração não deve ficar dentro da imagem. A mesma imagem roda em lab, homologação e produção, mudando só a configuração.
+
+| Objeto | Guarda | Exemplo |
+|---|---|---|
+| **ConfigMap** | Configuração comum | `AMBIENTE=lab`, `LOG_LEVEL=info` |
+| **Secret** | Dados sensíveis | usuário, senha, token |
+
+**Comandos**
+
+| Comando | O que faz |
+|---|---|
+| `kubectl create configmap app-config --from-literal=AMBIENTE=lab --from-literal=LOG_LEVEL=info` | Cria um ConfigMap com duas chaves |
+| `kubectl get cm app-config -o yaml` | Mostra o ConfigMap |
+| `kubectl edit cm app-config` | Edita no editor |
+| `kubectl patch cm app-config -p '{"data":{"LOG_LEVEL":"warn"}}'` | Altera só um campo, sem editor (bom para scripts) |
+| `kubectl get cm app-config -o jsonpath='{.data.LOG_LEVEL}'` | Lê um único valor |
+| `kubectl create secret generic db-cred --from-literal=senha='...'` | Cria um Secret |
+| `kubectl describe secret db-cred` | Mostra só o **tamanho** dos valores (`senha: 13 bytes`), nunca o conteúdo |
+| `kubectl get secret db-cred -o jsonpath='{.data.senha}' \| base64 -d` | Decodifica o valor |
+| `kubectl wait --for=condition=Ready pod/<pod> --timeout=60s` | Espera o pod ficar pronto antes de seguir |
+| `kubectl exec <pod> -- env \| grep LOG_LEVEL` | Lê uma variável de ambiente dentro do container |
+
+**ConfigMap como variáveis de ambiente — `pod-config.yaml`**
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-config
+spec:
+  containers:
+  - name: app
+    image: busybox
+    imagePullPolicy: IfNotPresent
+    command: ["sh", "-c", "env | grep -E 'AMBIENTE|LOG_LEVEL'; sleep 3600"]
+    envFrom:
+    - configMapRef:
+        name: app-config
+```
+`envFrom` transforma cada chave do ConfigMap numa variável de ambiente.
+
+**Secret como variável — `pod-secret.yaml`**
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-secret
+spec:
+  containers:
+  - name: app
+    image: busybox
+    imagePullPolicy: IfNotPresent
+    command: ["sh", "-c", "echo Senha: $DB_SENHA; sleep 3600"]
+    env:
+    - name: DB_SENHA
+      valueFrom:
+        secretKeyRef:
+          name: db-cred
+          key: senha
+```
+```
+$ kubectl logs pod-secret
+Senha: MinhaSenha123
+```
+
+⚠️ **Base64 não é criptografia.** Qualquer pessoa com permissão de ler Secrets vê o valor. Em produção: RBAC restrito, ferramentas como o Vault e **Secrets nunca no Git**. E nunca imprimir Secrets em logs (o `echo` acima foi só para o exercício).
+
+**Exercícios**
+
+**1. Mudar o ConfigMap com o pod rodando**
+```bash
+kubectl patch cm app-config -p '{"data":{"LOG_LEVEL":"warn"}}'
+kubectl get cm app-config -o jsonpath='{.data.LOG_LEVEL}'; echo     # warn
+kubectl exec pod-config -- env | grep LOG_LEVEL                     # continua o valor antigo
+
+kubectl delete pod pod-config && kubectl apply -f pod-config.yaml
+kubectl wait --for=condition=Ready pod/pod-config --timeout=60s
+kubectl exec pod-config -- env | grep LOG_LEVEL
+```
+```
+pod/pod-config condition met
+LOG_LEVEL=warn
+```
+**Conclusão:** variáveis de ambiente são lidas **só quando o container inicia**. Para aplicar a mudança, recriar os pods — num Deployment: `kubectl rollout restart deployment/<nome>`. Exceção: ConfigMap montado como **arquivo** (volume) é atualizado pelo kubelet em ~1 minuto, mas a aplicação precisa reler o arquivo.
+
+**2. Secret como variável:** ver `pod-secret.yaml` acima.
+
+**3. YAML de ConfigMap × Secret**
+```bash
+kubectl create configmap teste --from-literal=chave=valor --dry-run=client -o yaml
+kubectl get secret db-cred -o yaml
+```
+```yaml
+apiVersion: v1
+data:
+  chave: valor
+kind: ConfigMap
+metadata:
+  name: teste
+---
+apiVersion: v1
+data:
+  senha: TWluaGFTZW5oYTEyMw==
+kind: Secret
+metadata:
+  name: db-cred
+  namespace: default
+type: Opaque
+```
+
+| | ConfigMap | Secret |
+|---|---|---|
+| Valores em `data` | Texto legível | Base64 |
+| `type` | Não tem | `Opaque` (genérico; há também `kubernetes.io/tls`, `kubernetes.io/dockerconfigjson`) |
+| Escrever em texto puro no YAML | Direto em `data` | Usar `stringData` (o Kubernetes converte para base64) |
+
+**4. Limpeza**
+```bash
+kubectl delete pod pod-config pod-secret
+kubectl delete cm app-config
+kubectl delete secret db-cred
+```
+
+**Leitura da coluna RESTARTS:** o `pod-config` mostrava `RESTARTS: 2` com 145 minutos de idade. O `sleep 3600` termina a cada hora, o container sai e o `restartPolicy: Always` reinicia.
+
+### Troubleshooting do dia
+
+**1. Container não encontrado**
+```
+error: unable to upgrade connection: container not found ("app")
+```
+O pod existe, mas o container não está rodando. Roteiro: `kubectl get pod` (STATUS e RESTARTS) → `kubectl describe pod` (Events) → `kubectl logs`.
+
+**2. `ImagePullBackOff` por falta de rede**
+
+| | Aula 02 (`nginx:9.99`) | Aula 04 (`busybox`) |
+|---|---|---|
+| Mensagem | `not found` | `dial tcp ...:443: i/o timeout` |
+| Significado | O registry respondeu: a imagem não existe | Não conseguiu nem conectar no registry |
+| Causa | Tag errada | Rede: o nó sem acesso à internet |
+
+**Por que tentou baixar se a imagem já estava no nó?** Imagem sem tag ou com `:latest` tem `imagePullPolicy: Always` por padrão. Com tag fixa (`busybox:1.37`), o padrão é `IfNotPresent`. **Boa prática: nunca usar `latest` em produção.**
+
+**3. Diagnóstico da rede das VMs**
+```bash
+ping -c 2 8.8.8.8                                    # PC: OK
+for h in cp1 w1 w2; do ssh marcos@$h "ping -c 1 -W 2 8.8.8.8 | grep loss"; done   # VMs: 100% de perda
+sudo virsh net-list                                  # rede default: ativa
+sudo nft list ruleset | grep -i -c libvirt           # regras do libvirt: existem
+```
+O aviso `table ip filter is managed by iptables-nft` levou à causa: o **Docker no host** muda a política da chain FORWARD para **DROP** e bloqueia o tráfego das VMs.
+
+**Correção**
+```bash
+sudo iptables -I DOCKER-USER -i virbr0 -j ACCEPT
+sudo iptables -I DOCKER-USER -o virbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+ssh marcos@w1 "ping -c 2 8.8.8.8 | grep loss"        # 0% packet loss
+```
+
+**Correção permanente (serviço systemd)**
+```bash
+sudo tee /etc/systemd/system/libvirt-docker-fix.service > /dev/null <<'EOF'
+[Unit]
+Description=Libera o trafego das VMs libvirt na chain DOCKER-USER
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/iptables -D DOCKER-USER -i virbr0 -j ACCEPT
+ExecStartPre=-/usr/sbin/iptables -D DOCKER-USER -o virbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+ExecStart=/usr/sbin/iptables -I DOCKER-USER -i virbr0 -j ACCEPT
+ExecStart=/usr/sbin/iptables -I DOCKER-USER -o virbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
+[Install]
+WantedBy=docker.service
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now libvirt-docker-fix.service
+```
+- `PartOf` + `WantedBy=docker.service`: roda junto com o Docker, inclusive quando ele reinicia.
+- `ExecStartPre` com `-D`: remove antes de inserir, para não duplicar (o `-` ignora erro se a regra não existir).
+
+**Outras lições**
+- A chave SSH está no PC: `ssh marcos@w1` a partir do cp1 dá `Permission denied`.
+- Rodar `logs`/`exec` logo após o `apply` falha com `ContainerCreating`: usar `kubectl wait`.
+
+### Próxima: Aula 05
+- **Python:** listas e dicionários a fundo.
+- **Kubernetes:** Namespaces e Resources (requests e limits de CPU e memória).

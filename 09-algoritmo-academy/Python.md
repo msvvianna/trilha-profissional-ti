@@ -1,663 +1,371 @@
-# Modelagem Computacional e algoritmos
+# 🍕 Modelagem Computacional e Algoritmos: Python na Pizzaria
 
-## 📅 28/12/2026
+Cada aula vira uma parte da rotina de uma pizzaria. Em cada uma: **a ideia**, **a analogia** e **um exemplo curto**.
+
+| Data | Aulas | Tema |
+|---|---|---|
+| 28/12/2026 | 0 a 2 | Montando a cozinha |
+| 29/12/2026 | 3 a 5 | Ligando o forno e conhecendo os ingredientes |
+| 30/12/2026 | 6 a 8 | Decidir, repetir e criar receitas |
+| 31/12/2026 | 9 a 11 | Truques de pizzaiolo |
+
+---
+
+## 📅 28/12/2026: Montando a cozinha
 
 ### Aula 0 – Introdução ao curso
 
+**A ideia:** um **algoritmo** é uma sequência finita e clara de passos para resolver um problema. **Modelagem computacional** é representar algo do mundo real com dados e regras que o computador consegue processar.
+
+**🍕 Na pizzaria:** o algoritmo é a receita. O modelo é a pizza descrita em números: tamanho, fatias, preço.
+
+```python
+# Modelo: quantas pizzas pedir para a festa?
+pessoas = 10
+fatias_por_pessoa = 3
+fatias_por_pizza = 8
+
+total_fatias = pessoas * fatias_por_pessoa
+pizzas = -(-total_fatias // fatias_por_pizza)  # divisão arredondada para cima
+
+print(pizzas)  # 4
+```
+
 ### Aula 1 – Python Básico: Ambientes
 
-- install vscode
-- install pyenv
+**A ideia:** um **ambiente virtual** isola as bibliotecas de cada projeto, para que a versão usada em um não quebre o outro.
+
+**🍕 Na pizzaria:** cada cozinha tem sua própria despensa. A doceria não mexe no estoque da pizzaria.
 
 ```bash
-pyenv install 3.10.10
-pyenv shell 3.10.10
-```
-Exemplo:
-
-```bash
-mkdir curso-python; cd curso-python; code .
-python -m venv venv
-source venv/bin/activate
-pip install pandas
+python3 -m venv .venv            # constrói a cozinha
+source .venv/bin/activate        # entra nela (Linux/macOS)
+pip install notebook             # abastece a despensa
+pip freeze > requirements.txt    # anota o que há no estoque
+deactivate                       # sai da cozinha
 ```
 
-```console
-~/trilha-profissional-ti-2026/09-algoritmo-academy/curso-python main* > echo "print('Hello World!')" > teste.py
-~/trilha-profissional-ti-2026/09-algoritmo-academy/curso-python main* > python3 teste.py
-Hello World!
-```
+> No Windows, ative com `.venv\Scripts\activate`.
 
 ### Aula 2 – Python Básico: Jupyter Notebook
 
-**Instalação: **
+**A ideia:** o Jupyter mistura **código, texto e resultados** no mesmo documento, dividido em células que rodam uma por vez.
+
+**🍕 Na pizzaria:** é o caderno de receitas em que você anota, testa e prova na mesma página.
 
 ```bash
-pip install notebook ipykernel scikit-learn pandas numpy matplotlib # Instalar libs
-jupyter notebook # Para abrir no browser
-
+jupyter notebook    # abre o caderno no navegador
 ```
-**Basico:**
-- Web ou Local
-- Celulas
-- Markdown
-- code
-
-## 📅 29/12/2026
-
-### Aula 3 – Python Básico: Rodando o codigo
-
-```bash
-source venv/bin/activate
-echo 'print("Hello World!!!")' > main.py
-python main.py
-```
-
-### Aula 4 – Python Básico: Tipos basicos de Python
-
-**Tipos escalares e primitivos:**
-
-**• int:** números inteiros sem casas decimais e de precisão arbitrária (ex.: 42, -10). A divisão / sempre retorna float, enquanto // faz divisão inteira.
-**• float:** números de ponto flutuante/decimais (ex.: 3.14, -0.5). Atenção a arredondamentos binários clássicos (0.1 + 0.2 não é exatamente 0.3).
-**• complex:** números complexos com parte real e imaginária usando j (ex.: 2 + 3j).
-**• str:** textos (cadeias de caracteres) entre aspas simples ou duplas (ex.: "olá", 'linux'). É imutável e input() sempre retorna str.
-**• bool:** valores lógicos True e False. Na prática, é subclasse de int (True == 1, False == 0).
-**• NoneType:** representa ausência de valor (None); costuma ser verificado com is / is not.
-**• bytes e bytearray:** sequências de bytes para dados binários (bytes é imutável; bytearray é mutável).
-
-### Aula 5 – Python Básico: Lists, Tuples, dicts, sets ....
-
-**Coleções básicas (muito usadas junto aos tipos primitivos)**
-
-**• list:** ordenada e mutável (ex.: [1, 2, 3]).
-**• tuple:** ordenada e imutável (ex.: (1, "a")).
-**• dict:** pares chave: valor (ex.: {"host": "srv01", "porta": 22}).
-**• set / frozenset:** conjuntos de itens únicos (sem duplicatas); set é mutável e frozenset é imutável. Para conjunto vazio, use set(), já que {} cria um dict.
 
 ```python
-lista [1,2,3,4,5,6, True, "Rapha", (3j+3j)]
-lista
-[1, 2, 3, 4, 5, 6, True, 'Rapha', (3+3j)]
+# Célula 1
+sabor = "Calabresa"
 
-lista.append("string")
-lista
-[1, 2, 3, 4, 5, 6, True, 'Rapha', (3+3j), 'string']
-
-x = lista.pop()
-x
-(3+3j)
-
-lista
-[1, 2, 3, 4, 5, 6, True, 'Rapha']
-
-lista[0]
-1
-
-lista[-1]
-Rapha
-
-lista[0:4]
-[1, 2, 3, 4, 5]
-``` 
-
-```python
-dicionario = {"nome":"marcos", "idade":"49"}
-dicionario["cidade"] = "SP"
-
-dicionario
-{"nome":"marcos", "idade":"49", "cidade":"SP"}
-
-dicionario["idade"]
-49
-``` 
-
-## 📅 30/12/2026
-
-# Python – Estruturas de Controle e Funções
-
-## Aula 6 – Uso de `if`, `elif` e `else`
-
-### 1. O que são estruturas condicionais?
-
-Imagine que você está em uma rua e encontra um semáforo:
-
-- Se estiver verde, você atravessa.
-- Se estiver amarelo, tenha atenção.
-- Se estiver vermelho, pare.
-
-Em Python, utilizamos as estruturas condicionais para fazer o programa tomar decisões de acordo com determinadas condições.
-
-### 2. Estrutura `if`
-
-O `if` significa **SE**.
-
-Ele executa um bloco de código somente quando uma condição é verdadeira (`True`).
-
-**Exemplo:**
-
-```python
-idade = 20
-
-if idade >= 18:
-    print("Você é maior de idade!")
+# Célula 2: ela lembra do que a célula 1 fez
+print(f"Saindo uma {sabor}!")  # Saindo uma Calabresa!
 ```
 
-**Explicação:**
-- O programa verifica se a idade é maior ou igual a 18.
-- Como a condição é verdadeira, ele executa o `print()`.
-
-### 3. Estrutura `else`
-
-O `else` significa **SENÃO**.
-
-Ele é executado quando a condição do `if` é falsa.
-
-**Exemplo:**
-
-```python
-idade = 16
-
-if idade >= 18:
-    print("Você é maior de idade!")
-else:
-    print("Você é menor de idade!")
-```
-
-**Resultado:**
-
-```text
-Você é menor de idade!
-```
-
-### 4. Estrutura `elif`
-
-O `elif` significa **SENÃO SE**.
-
-É utilizado quando precisamos verificar várias condições diferentes.
-
-Imagine uma escola que classifica as notas dos alunos:
-
-```python
-nota = 7
-
-if nota >= 9:
-    print("Excelente!")
-elif nota >= 7:
-    print("Aprovado!")
-elif nota >= 5:
-    print("Recuperação!")
-else:
-    print("Reprovado!")
-```
-
-**Resultado:**
-
-```text
-Aprovado!
-```
-
-O Python verifica as condições de cima para baixo e executa somente o primeiro bloco verdadeiro.
-
-### 5. Resumo das estruturas
-
-| Estrutura | Significado | Função |
-|---|---|---|
-| `if` | Se | Verifica uma condição |
-| `elif` | Senão se | Verifica outra condição |
-| `else` | Senão | Executa quando nenhuma condição anterior é verdadeira |
-
-### 6. Exemplo prático – Controle de acesso
-
-```python
-usuario = "admin"
-senha = "1234"
-
-if usuario == "admin" and senha == "1234":
-    print("Acesso permitido!")
-else:
-    print("Usuário ou senha incorretos!")
-```
-
-### 7. Exercício para praticar
-
-Crie um programa que receba a idade de uma pessoa e informe:
-
-- Menor de 12 anos: Criança.
-- De 12 até 17 anos: Adolescente.
-- De 18 até 59 anos: Adulto.
-- 60 anos ou mais: Idoso.
-
----
-
-## Aula 7 – Uso de `for` e `while`
-
-### 1. O que são estruturas de repetição?
-
-Imagine que você precisa lavar 10 pratos.
-
-Você poderia escrever o mesmo comando 10 vezes, mas seria trabalhoso.
-
-Em programação, utilizamos estruturas de repetição para executar uma tarefa várias vezes automaticamente.
-
-Existem duas estruturas principais:
-
-- `for`: quando sabemos quantas vezes queremos repetir.
-- `while`: quando queremos repetir enquanto uma condição for verdadeira.
-
-### 2. Estrutura `for`
-
-O `for` é utilizado para percorrer uma sequência de elementos ou repetir uma tarefa determinada quantidade de vezes.
-
-**Exemplo:**
-
-```python
-for numero in range(5):
-    print("Olá, Python!")
-```
-
-**Resultado:**
-
-```text
-Olá, Python!
-Olá, Python!
-Olá, Python!
-Olá, Python!
-Olá, Python!
-```
-
-O comando `range(5)` gera cinco valores: 0, 1, 2, 3 e 4.
-
-### 3. Utilizando `for` com números
-
-```python
-for numero in range(1, 6):
-    print(numero)
-```
-
-**Resultado:**
-
-```text
-1
-2
-3
-4
-5
-```
-
-Observe que o número final do `range()` não é incluído.
-
-### 4. Utilizando `for` com listas
-
-Imagine uma lista de servidores que precisam ser verificados.
-
-```python
-servidores = ["server01", "server02", "server03"]
-
-for servidor in servidores:
-    print("Verificando:", servidor)
-```
-
-**Resultado:**
-
-```text
-Verificando: server01
-Verificando: server02
-Verificando: server03
-```
-
-O `for` percorre cada elemento da lista automaticamente.
-
-### 5. Estrutura `while`
-
-O `while` significa **ENQUANTO**.
-
-Ele repete um bloco de código enquanto determinada condição for verdadeira.
-
-Imagine um elevador que precisa subir até o quinto andar.
-
-```python
-andar = 1
-
-while andar <= 5:
-    print("Andar:", andar)
-    andar += 1
-```
-
-**Resultado:**
-
-```text
-Andar: 1
-Andar: 2
-Andar: 3
-Andar: 4
-Andar: 5
-```
-
-**Entendendo o código:**
-
-- `andar = 1`: começa no primeiro andar.
-- `while andar <= 5`: repete enquanto o andar for menor ou igual a 5.
-- `andar += 1`: aumenta o andar em uma unidade a cada repetição.
-
-### 6. Cuidado com o loop infinito!
-
-Imagine um elevador que nunca para de subir!
-
-Isso acontece quando a condição do `while` nunca se torna falsa.
-
-**Exemplo incorreto:**
-
-```python
-contador = 1
-
-while contador <= 5:
-    print(contador)
-```
-
-Nesse caso, o contador nunca aumenta e o programa fica repetindo infinitamente.
-
-**Exemplo correto:**
-
-```python
-contador = 1
-
-while contador <= 5:
-    print(contador)
-    contador += 1
-```
-
-### 7. Diferença entre `for` e `while`
-
-| Estrutura | Quando utilizar? | Exemplo |
-|---|---|---|
-| `for` | Quando sabemos a quantidade de repetições ou temos uma sequência | Percorrer uma lista de servidores |
-| `while` | Quando dependemos de uma condição | Repetir até uma senha estar correta |
-
-### 8. Comandos adicionais
-
-**`break` – Interrompe o loop**
-
-```python
-for numero in range(1, 10):
-    if numero == 5:
-        break
-
-    print(numero)
-```
-
-O loop termina quando chega ao número 5.
-
-**`continue` – Pula uma repetição**
-
-```python
-for numero in range(1, 6):
-    if numero == 3:
-        continue
-
-    print(numero)
-```
-
-**Resultado:**
-
-```text
-1
-2
-4
-5
-```
-
-O número 3 foi ignorado.
-
-### 9. Exemplo prático – Monitoramento de servidores
-
-```python
-servidores = ["web01", "web02", "db01"]
-
-for servidor in servidores:
-    print(f"Verificando disponibilidade do {servidor}...")
-    print("Servidor verificado!")
-```
-
-### 10. Exercícios para praticar
-
-1. Crie um programa que imprima os números de 1 até 10 utilizando `for`.
-2. Crie um programa que imprima os números pares de 1 até 20.
-3. Utilize `while` para contar de 10 até 1.
-4. Crie um programa que solicite uma senha até que o usuário digite a senha correta.
-
----
-
-## Aula 8 – Uso de funções
-
-### 1. O que são funções?
-
-Imagine uma máquina de café:
-
-1. Você coloca água e café.
-2. Aperta um botão.
-3. A máquina prepara o café.
-4. Você recebe o resultado.
-
-Em Python, uma função funciona de maneira semelhante: você cria um bloco de código que executa uma tarefa específica e pode reutilizá-lo sempre que precisar.
-
-Isso evita repetir código e facilita a organização dos programas.
-
-### 2. Criando uma função com `def`
-
-Em Python, utilizamos a palavra `def` para criar uma função.
-
-**Exemplo:**
-
-```python
-def saudacao():
-    print("Olá! Bem-vindo ao Python!")
-```
-
-Observe que, até aqui, apenas criamos a função.
-
-Para executá-la, precisamos chamá-la:
-
-```python
-saudacao()
-```
-
-**Resultado:**
-
-```text
-Olá! Bem-vindo ao Python!
-```
-
-### 3. Funções com parâmetros
-
-Imagine uma máquina que prepara café com açúcar ou sem açúcar.
-
-Podemos passar informações para uma função utilizando parâmetros.
-
-**Exemplo:**
-
-```python
-def saudacao(nome):
-    print(f"Olá, {nome}!")
-
-saudacao("Marcos")
-saudacao("João")
-saudacao("Maria")
-```
-
-**Resultado:**
-
-```text
-Olá, Marcos!
-Olá, João!
-Olá, Maria!
-```
-
-O parâmetro `nome` recebe um valor diferente a cada chamada.
-
-### 4. Funções com mais de um parâmetro
-
-Podemos receber várias informações dentro de uma função.
-
-**Exemplo:**
-
-```python
-def somar(numero1, numero2):
-    resultado = numero1 + numero2
-    print(resultado)
-
-somar(10, 20)
-somar(5, 15)
-```
-
-**Resultado:**
-
-```text
-30
-20
-```
-
-### 5. Utilizando `return`
-
-O `return` permite que uma função devolva um resultado para quem a chamou.
-
-Imagine uma calculadora: você informa dois números e recebe o resultado para utilizar em outra parte do programa.
-
-**Exemplo:**
-
-```python
-def somar(numero1, numero2):
-    resultado = numero1 + numero2
-    return resultado
-
-total = somar(10, 20)
-
-print("Resultado:", total)
-```
-
-**Resultado:**
-
-```text
-Resultado: 30
-```
-
-**Qual a diferença entre `print()` e `return`?**
-
-- `print()`: mostra uma informação na tela.
-- `return`: devolve um valor para ser utilizado em outras partes do programa.
-
-### 6. Funções com valores padrão
-
-Podemos definir um valor padrão para um parâmetro.
-
-**Exemplo:**
-
-```python
-def saudacao(nome="Visitante"):
-    print(f"Olá, {nome}!")
-
-saudacao()
-saudacao("Marcos")
-```
-
-**Resultado:**
-
-```text
-Olá, Visitante!
-Olá, Marcos!
-```
-
-Se nenhum nome for informado, a função utiliza `Visitante`.
-
-### 7. Exemplo prático – Calculadora
-
-Vamos criar uma calculadora simples utilizando funções.
-
-```python
-def somar(a, b):
-    return a + b
-
-def subtrair(a, b):
-    return a - b
-
-def multiplicar(a, b):
-    return a * b
-
-def dividir(a, b):
-    if b == 0:
-        return "Não é possível dividir por zero!"
-
-    return a / b
-
-
-print("Soma:", somar(10, 5))
-print("Subtração:", subtrair(10, 5))
-print("Multiplicação:", multiplicar(10, 5))
-print("Divisão:", dividir(10, 5))
-```
-
-**Resultado:**
-
-```text
-Soma: 15
-Subtração: 5
-Multiplicação: 50
-Divisão: 2.0
-```
-
-Observe como cada função possui uma responsabilidade específica.
-
-### 8. Exemplo prático – Monitoramento de infraestrutura
-
-Como exemplo de automação, podemos criar uma função que verifica o status de um servidor.
-
-```python
-def verificar_servidor(nome, status):
-
-    if status == "online":
-        print(f"{nome}: Servidor funcionando!")
-
-    else:
-        print(f"{nome}: ATENÇÃO! Servidor indisponível!")
-
-
-verificar_servidor("WEB01", "online")
-verificar_servidor("DB01", "offline")
-```
-
-**Resultado:**
-
-```text
-WEB01: Servidor funcionando!
-DB01: ATENÇÃO! Servidor indisponível!
-```
-
-### 9. Resumo dos principais conceitos
-
-| Comando | Função |
+| Atalho | O que faz |
 |---|---|
-| `def` | Cria uma função |
-| Parâmetro | Recebe informações |
-| Argumento | Valor enviado para a função |
-| `return` | Devolve um resultado |
-| `print()` | Exibe informações na tela |
+| `Shift + Enter` | Roda a célula e vai para a próxima |
+| `Ctrl + Enter` | Roda a célula e fica nela |
+| `Esc`, depois `A` ou `B` | Cria célula acima ou abaixo |
+| `Esc`, depois `M` ou `Y` | Muda a célula para texto ou código |
 
-### 10. Exercícios para praticar
-
-1. Crie uma função chamada `dobro()` que receba um número e retorne o dobro dele.
-2. Crie uma função chamada `media()` que receba três notas e retorne a média.
-3. Crie uma função chamada `verificar_idade()` que informe se uma pessoa é maior ou menor de idade.
-4. Crie uma função chamada `verificar_servidor()` que receba o nome e o status de um servidor e informe se ele está online ou offline.
+> ⚠️ Vale a **ordem de execução**, não a ordem na página. Resultado estranho? Use *Restart Kernel and Run All Cells*.
 
 ---
 
-## Revisão geral das três aulas
+## 📅 29/12/2026: Ligando o forno
 
-| Conceito | Analogia | Aplicação |
+### Aula 3 – Python Básico: Rodando o código
+
+**A ideia:** o interpretador lê o código **de cima para baixo**. Há três jeitos comuns de rodar: terminal interativo, arquivo `.py` ou notebook.
+
+**🍕 Na pizzaria:** no terminal você prova o molho na colher, no notebook testa a receita, e no arquivo `.py` faz a pizza completa.
+
+```python
+# Salve como pizza.py
+print("Forno ligado!")
+print("Pizza pronta!")
+```
+
+```bash
+python3 pizza.py    # roda o arquivo
+python3             # abre o modo interativo (saia com exit())
+```
+
+### Aula 4 – Python Básico: Tipos básicos de Python
+
+**A ideia:** todo valor tem um **tipo**, e o tipo define o que dá para fazer com ele.
+
+**🍕 Na pizzaria:** são os ingredientes. Farinha não se fatia e queijo não se peneira.
+
+| Tipo | O que guarda | Exemplo |
 |---|---|---|
-| `if / elif / else` | Tomar uma decisão | Verificar se um servidor está online |
-| `for` | Repetir uma tarefa determinada quantidade de vezes | Verificar vários servidores |
-| `while` | Repetir enquanto uma condição for verdadeira | Tentar conectar até conseguir |
-| `def` | Criar uma máquina que executa uma tarefa | Criar funções reutilizáveis |
-| `return` | Entregar o resultado de uma máquina | Retornar o resultado de um cálculo |
+| `int` | Número inteiro | `8` |
+| `float` | Número decimal | `49.9` |
+| `str` | Texto | `"Marguerita"` |
+| `bool` | Verdadeiro ou falso | `True` |
+| `NoneType` | Ausência de valor | `None` |
 
-**Dica final:** Aprender Python é como aprender a montar peças de LEGO. Primeiro você entende cada peça separadamente. Depois começa a combiná-las para construir programas cada vez maiores e mais inteligentes!
+```python
+fatias = 8
+preco = 49.9
+sabor = "Marguerita"
+tem_borda = True
+cupom = None
+
+print(type(preco))              # <class 'float'>
+print(f"{sabor}: R$ {preco:.2f}")  # Marguerita: R$ 49.90
+
+# Convertendo tipos
+print("8" + "2")                # 82 (junta textos)
+print(int("8") + int("2"))      # 10 (soma números)
+```
+
+### Aula 5 – Python Básico: Lists, Tuples, Dicts, Sets
+
+**A ideia:** são as **coleções**, que guardam vários valores juntos. A escolha depende de como você vai usá-los.
+
+| Coleção | 🍕 Na pizzaria | Mutável? | Característica |
+|---|---|---|---|
+| `list` `[]` | Fila de pedidos | Sim | Mantém a ordem e aceita repetidos |
+| `tuple` `()` | Endereço da loja | Não | Mantém a ordem e não muda |
+| `dict` `{chave: valor}` | Cardápio | Sim | Busca pelo nome (chave única) |
+| `set` `{}` | Sabores diferentes do dia | Sim | Sem repetidos e sem posição |
+
+```python
+pedidos = ["Calabresa", "Atum", "Calabresa"]
+pedidos.append("Portuguesa")
+print(pedidos[0])           # Calabresa (a contagem começa no zero)
+
+localizacao = (-23.66, -46.53)
+print(localizacao[1])       # -46.53
+
+cardapio = {"Calabresa": 45, "Atum": 52}
+cardapio["Portuguesa"] = 50
+print(cardapio["Atum"])     # 52
+
+sabores = set(pedidos)
+print(len(sabores))         # 3 (a Calabresa repetida sumiu)
+```
+
+> ⚠️ `{}` cria um **dict** vazio. Para um set vazio, use `set()`.
+
+---
+
+## 📅 30/12/2026: Decidir, repetir e criar receitas
+
+### Aula 6 – Uso de `if`, `elif` e `else`
+
+**A ideia:** o programa escolhe um caminho conforme a condição. Ele testa de cima para baixo e executa **só o primeiro** bloco verdadeiro.
+
+**🍕 Na pizzaria:** o pizzaiolo olha o termômetro e decide o que fazer.
+
+```python
+temperatura = 280
+
+if temperatura < 250:
+    print("Forno frio, espere mais um pouco")
+elif temperatura <= 320:
+    print("Ponto certo, pode assar!")
+else:
+    print("Quente demais, vai queimar!")
+
+# Ponto certo, pode assar!
+```
+
+> A **indentação** (4 espaços) diz o que está dentro de cada bloco.
+
+### Aula 7 – Uso de `for` e `while`
+
+**A ideia:** use `for` para percorrer uma sequência de itens. Use `while` para repetir **enquanto** uma condição for verdadeira.
+
+**🍕 Na pizzaria:** `for` é entregar cada pedido da lista. `while` é servir enquanto houver fatia.
+
+```python
+for numero, sabor in enumerate(["Atum", "Calabresa"], start=1):
+    print(f"Pedido {numero}: {sabor}")
+# Pedido 1: Atum
+# Pedido 2: Calabresa
+
+fatias = 3
+while fatias > 0:
+    print(f"Restam {fatias} fatias")
+    fatias -= 1          # sem esta linha, o laço nunca termina!
+print("Acabou!")
+# Restam 3 fatias
+# Restam 2 fatias
+# Restam 1 fatias
+# Acabou!
+```
+
+> `break` sai do laço. `continue` pula para a próxima volta.
+
+### Aula 8 – Uso de funções
+
+**A ideia:** uma função é um bloco de código com nome, que recebe **parâmetros** e devolve um resultado com `return`. Escreva uma vez, use quantas quiser.
+
+**🍕 Na pizzaria:** é a receita com nome. Basta pedir "faz uma grande", sem explicar tudo de novo.
+
+```python
+def calcular_preco(base, tamanho="média"):
+    """Devolve o preço da pizza conforme o tamanho."""
+    if tamanho == "grande":
+        return base + 15
+    return base
+
+print(calcular_preco(40))                    # 40 (usa o tamanho padrão)
+print(calcular_preco(40, tamanho="grande"))  # 55
+```
+
+> `print` só **mostra** o valor na tela. `return` **entrega** o valor para o resto do programa usar.
+
+---
+
+## 📅 31/12/2026: Truques de pizzaiolo
+
+### Aula 9 – Args e kwargs
+
+**A ideia:** permitem que a função receba uma quantidade **variável** de argumentos.
+
+- `*args` junta os argumentos posicionais em uma **tupla**.
+- `**kwargs` junta os argumentos nomeados em um **dicionário**.
+
+**🍕 Na pizzaria:** `*args` são os ingredientes extras, quantos o cliente quiser. `**kwargs` são as observações com etiqueta: "borda: catupiry".
+
+```python
+def montar_pizza(sabor, *args, **kwargs):
+    print("Sabor:", sabor)
+    print("Extras:", args)
+    print("Observações:", kwargs)
+
+montar_pizza("Calabresa", "cebola", "azeitona", borda="catupiry", fatias=8)
+# Sabor: Calabresa
+# Extras: ('cebola', 'azeitona')
+# Observações: {'borda': 'catupiry', 'fatias': 8}
+```
+
+O caminho inverso também existe: os asteriscos **desempacotam** na chamada.
+
+```python
+extras = ["milho", "bacon"]
+opcoes = {"borda": "cheddar"}
+montar_pizza("Frango", *extras, **opcoes)
+# Sabor: Frango
+# Extras: ('milho', 'bacon')
+# Observações: {'borda': 'cheddar'}
+```
+
+> Os nomes `args` e `kwargs` são só convenção. Quem faz o trabalho são `*` e `**`.
+
+### Aula 10 – List comprehension
+
+**A ideia:** cria uma lista em uma única linha, transformando e filtrando itens.
+
+```text
+[ o_que_quero   for item in coleção   if condição ]
+```
+
+**🍕 Na pizzaria:** uma esteira. As pizzas entram, só algumas passam pelo filtro e saem com a etiqueta nova.
+
+```python
+precos = [40, 55, 62, 38]
+
+# Jeito tradicional
+promocao = []
+for p in precos:
+    if p > 50:
+        promocao.append(p - 10)
+
+# Com list comprehension
+promocao = [p - 10 for p in precos if p > 50]
+print(promocao)  # [45, 52]
+```
+```python
+
+nome = ["Giselle", "Marcos", "Joao", "Beatriz"]
+idade = [49, 49, 21, 20]
+dicionario = {k:v for k,v in zip(nome,idade)}
+dicionario
+
+
+```
+
+
+> Se a linha ficou difícil de ler, volte para o `for` tradicional.
+
+### Aula 11 – Generator
+
+**A ideia:** um generator produz os valores **um por vez, sob demanda**, em vez de guardar todos na memória. Na função, o `yield` entrega um valor e **pausa** até o próximo pedido.
+
+**🍕 Na pizzaria:** a lista é assar 1.000 pizzas e empilhar tudo no balcão. O generator é assar cada uma quando o cliente pede.
+
+```python
+def forno(quantidade):
+    for n in range(1, quantidade + 1):
+        yield f"Pizza {n}"
+
+pedido = forno(3)
+print(next(pedido))   # Pizza 1
+print(next(pedido))   # Pizza 2
+
+for pizza in pedido:  # continua de onde parou
+    print(pizza)      # Pizza 3
+```
+
+Trocar os colchetes por parênteses cria uma **generator expression**:
+
+```python
+import sys
+
+lista = [n * 2 for n in range(1_000_000)]
+gerador = (n * 2 for n in range(1_000_000))
+
+print(sys.getsizeof(lista) > 1_000_000)  # True (a lista passa de 1 MB)
+print(sys.getsizeof(gerador) < 1_000)    # True (o gerador ocupa poucos bytes)
+```
+
+> ⚠️ Um generator só pode ser percorrido **uma vez**. Para repetir, crie outro.
+
+---
+
+## 🧾 Resumo
+
+| Conceito | Lembre assim |
+|---|---|
+| Algoritmo | A receita |
+| Ambiente virtual | Uma despensa por projeto |
+| Jupyter | Caderno de receitas que executa |
+| Tipos | Os ingredientes |
+| `list` / `tuple` / `dict` / `set` | Fila / endereço / cardápio / sabores únicos |
+| `if` / `elif` / `else` | Olhar o termômetro e decidir |
+| `for` / `while` | Para cada pedido / enquanto houver fatia |
+| Função | Receita com nome |
+| `*args` / `**kwargs` | Extras à vontade / observações etiquetadas |
+| List comprehension | Esteira com filtro |
+| Generator | Pizza feita na hora |
+
+## 🏆 Desafio final
+
+Este exemplo junta quase tudo. Tente prever a saída antes de rodar:
+
+```python
+cardapio = {"Calabresa": 45, "Atum": 52, "Portuguesa": 50}
+
+def fechar_conta(*sabores, **opcoes):
+    total = sum([cardapio[s] for s in sabores if s in cardapio])
+    if opcoes.get("entrega"):
+        total += 8
+    return total
+
+print(fechar_conta("Atum", "Calabresa", "Sushi", entrega=True))
+```
+
+<details>
+<summary>Ver resposta</summary>
+
+`105`: 52 + 45 = 97, o "Sushi" é ignorado porque não está no cardápio, e a entrega soma 8.
+
+</details>

@@ -1,126 +1,167 @@
-# System Designer
+# 🏗️ System Designer: Aulas 1 a 4
+
+> **Fio condutor:** projetar um sistema é como projetar um restaurante. Cozinhar bem (programar) não basta: é preciso pensar em salão, cozinha, garçons, filas e no que acontece quando o fogão quebra em pleno sábado à noite.
+
+| Data | Aula | Ideia em uma frase |
+|---|---|---|
+| 28/12/2026 | 1. Introdução ao Curso | Por que aprender a projetar sistemas |
+| 29/12/2026 | 2. Aula Introdutória | O que é System Design e como pensar nele |
+| 30/12/2026 | 3. Introdução a Protocolos | As regras de conversa entre máquinas |
+| 31/12/2026 | 4. Introdução ao Modelo OSI | As 7 camadas que organizam essa conversa |
+
+---
 
 ## 📅 28/12/2026
 
-### Aula 1 – Introdução ao Curso – Call to Action
+### 🚀 Aula 1 – Introdução ao Curso – Call to Action
+
+**O que é:** o convite para mudar de papel: de quem *constrói uma parte* para quem *entende e desenha o todo*.
+
+**🍽️ Analogia:** o cozinheiro pergunta "como faço este prato?". O dono do restaurante pergunta "como sirvo 500 pratos por noite sem ninguém esperar uma hora?". System Design é a segunda pergunta.
+
+**Pontos-chave**
+
+- Não existe arquitetura perfeita, existem **trade-offs** (ganha-se aqui, paga-se ali).
+- O "porquê" de uma decisão vale tanto quanto a ferramenta escolhida.
+- Só se aprende praticando: desenhar, questionar e redesenhar.
+
+**💡 Exemplo:** um site roda em um único servidor.
+
+- *Visão de quem constrói:* "está funcionando".
+- *Visão de System Designer:* "e se ele cair? E se o acesso crescer 10 vezes? Onde está o backup?"
+
+**🎯 Call to action:** escolha um sistema que você usa todo dia e desenhe em 5 minutos as caixinhas que você imagina que existem por trás dele.
+
+---
 
 ## 📅 29/12/2026
 
-### Aula 2 – Aula Introdutória
+### 🧭 Aula 2 – Aula Introdutória
+
+**O que é:** System Design é definir **componentes, responsabilidades e comunicação** de um sistema para atender a requisitos.
+
+**🍽️ Analogia:** antes de abrir o restaurante, você decide o cardápio (o que ele faz) e a qualidade do serviço (como ele se comporta).
+
+**Os dois tipos de requisito**
+
+| Tipo | Pergunta | No restaurante | No sistema |
+|---|---|---|---|
+| **Funcional** | O que faz? | Servir pizza | Encurtar uma URL |
+| **Não funcional** | Quão bem faz? | Entregar em 20 minutos | Responder em menos de 100 ms |
+
+**Vocabulário essencial**
+
+- **Escalabilidade:** aguentar mais clientes.
+  - *Vertical:* um fogão maior (mais CPU e RAM).
+  - *Horizontal:* mais fogões (mais servidores).
+- **Disponibilidade:** estar aberto quando o cliente chega.
+- **Latência:** tempo que um pedido leva para ser atendido.
+- **Throughput:** quantos pedidos são atendidos por minuto.
+
+**💡 Exemplo:** desenho básico de um encurtador de URL.
+
+```text
+Usuário → Load Balancer → Servidores da aplicação → Cache → Banco de dados
+          (recepcionista)  (cozinheiros)            (balcão) (despensa)
+```
+
+O **cache** é o balcão com os pratos mais pedidos já à mão. Se o link não estiver nele, a aplicação busca no banco, a despensa.
+
+---
 
 ## 📅 30/12/2026
 
-### Aula 3 – Protocolos de Redes - Introdução a Protocolos
+### 🤝 Aula 3 – Protocolos de Redes – Introdução a Protocolos
 
-* Padrão de Comunicação
-* Conjunto de regras que define formato e sequência de mensagens
-* Garantem interpretação correta entre sistemas diferentes
+**O que é:** protocolo é um **conjunto de regras** que define como duas máquinas conversam: formato, ordem das mensagens e o que fazer quando algo dá errado.
 
-## 📅 /12/2026
+**🍽️ Analogia:** há um ritual entre cliente e garçom: chamar, pedir, confirmar, receber. Se o cliente fala japonês e o garçom só entende português, a comida não chega, mesmo com a cozinha perfeita.
 
-### Aula 4 – Protocolos de Rede - Introdução ao Modelo da Camada OSI (Open Systems Interconnection)
+**Protocolos que você encontra todo dia**
 
-**Modelo OSI:**
+| Protocolo | Para que serve | Em linguagem de gente |
+|---|---|---|
+| **IP** | Endereçar e encaminhar pacotes | O endereço no envelope |
+| **TCP** | Entregar com confirmação e em ordem | Carta registrada |
+| **UDP** | Enviar rápido, sem garantia de entrega | Gritar o recado pela janela |
+| **DNS** | Traduzir nome em IP | A agenda de contatos |
+| **HTTP/HTTPS** | Trocar conteúdo na web | O pedido ao garçom (no HTTPS, em envelope lacrado) |
 
-* Modelo Teórico
-* Open Systems Interconnection
-* International Organization for Standardization
-* Padronizar as funções de sistemas de telecomunicações
-* Componentes de rede e protocolos
-* 7 Camadas de Abstração
-* Representando uma abstração com base acadêmica
+**💡 Exemplo:** o TCP se apresenta antes de conversar (*three-way handshake*).
 
-**Camadas:**
+```text
+Cliente  → SYN      "Oi, podemos conversar?"
+Servidor → SYN-ACK  "Podemos! Você me ouve?"
+Cliente  → ACK      "Ouço. Vamos lá!"
+```
 
-* 7 Aplicação
-HTTP, HTTPS, FTP, gRPC. Websockets
-* 6 Apresentação
-SSL/TLS, MIME, JPEG, GIF
-* 5 Sessão
-RPC, SCP, SOCKS
-* 4 Transporte
-TCP, UDP
-* 3 Rede
-IPv4, IPv6
-* 2 Enlace
-Point-to-Point Protocol MAC Address
-* 1 Fisica
-Cabeamenta Fibras, WiFi
+**⚖️ Trade-off:**
 
-**Modelo OSI Camada 1: Física:**
-* Componentes de Hardware
-* Recepção de dados brutos não tratados
-* Dispositivos "paupáveis"
-* Meios de Entrada e Saída de Rede
-* Especificações Elétricas
-* Especificações Eletrônicas
-* Especificações Mecânicas
-* Cabos de Rede, Fibra Óptica, Wi-Fi
+- **TCP** para o que não pode faltar nem um pedaço: transferência de arquivos, acesso a banco de dados.
+- **UDP** quando chegar rápido importa mais que chegar completo: chamada de voz, jogo online.
 
-**Modelo OSI Camada 2: Enlace:**
-* Responsável pela transferência de dados
-* Transferência de dados confiável
-* Dois componentes de rede adjacentes
-* Corrige erros de nível físico
-* Conexão direta entre dois nós
-* Endereços Físicos (MAC Address)
-* Ethernet, LANS, PPP (Point-to-Point)
+---
 
-MAC Address:
-* Endereço físico do componente
-* Identificação única na placa de rede (NIC)
-* Compõe a camada de enlace do modelo OSI
-* Atribuído pelo fabricante, para cada placa de rede
+## 📅 31/12/2026
 
-**Modelo OSI Camada 3: Rede:** 
-* Controla a operação da sub-rede
-* Endereçamento Lógico
-* Fornecendo endereçamento lógico através de IPV4 e IPV6
-* Encaminhamento de dados com base nos endereços lógicos
-* Protocolo ARP
-* Associando endereço físico ao lógico
-* ARP, IPV4, IPV6
+### 🎂 Aula 4 – Protocolos de Rede – Introdução ao Modelo OSI
 
-ARP:
-* Address Resolution Protocol
-* Permite traduzir endereços IP (lógicos) em endereços MAC (físicos) em uma rede local
-* Faz com que a camada 3 encontre a camada 2.
-* Garante que os pacotes de dados sejam enviados corretamente na rede local
-* Broadcast
-* ARP Reply
-* Realiza Cache Consistente
+**O que é:** o *Open Systems Interconnection* é um **modelo de referência** que divide a comunicação em rede em **7 camadas**, cada uma com uma responsabilidade. Na prática, a internet usa a pilha TCP/IP, mas o OSI continua sendo o mapa comum para estudar e diagnosticar redes.
 
-**Modelo OSI Camada 4: Transporte:**
-* Gerencia a transferência de dados entre sistemas finais
-* Implementa Protocolos de Comunicação
-* Padronização do dialeto entre componentes
-* Segmentando dados em pacotes
-* Controlando o fluxo de tráfego
-* TCP, UDP e etc
+**🍽️ Analogia:** um pedido de delivery. Cada pessoa cuida da sua etapa e não precisa saber fazer o trabalho das outras.
 
-**Modelo OSI Camada 5: Sessão:**
-* Iniciar, gerenciar e finalizar conexões
-* Aplicações e protocolos
-* Conexões Autenticadas
-* Conexões de Longa Duração
-* RPC, SCP, SOCKS
+| # | Camada | O que faz | No delivery | Exemplos |
+|---|---|---|---|---|
+| 7 | **Aplicação** | Serviços de rede para os programas | O cliente faz o pedido | HTTP, DNS, SSH |
+| 6 | **Apresentação** | Formato, criptografia, compressão | Traduzir e lacrar o pedido | TLS*, JPEG, UTF-8 |
+| 5 | **Sessão** | Abrir, manter e encerrar o diálogo | Manter a ligação ativa | NetBIOS, RPC |
+| 4 | **Transporte** | Entrega entre processos, por portas | Conferir se todos os itens chegaram | TCP, UDP |
+| 3 | **Rede** | Endereço lógico e rota | Escolher o caminho até a casa | IP, ICMP, roteador |
+| 2 | **Enlace** | Entrega dentro da rede local | O trecho de uma esquina à outra | Ethernet, MAC, switch |
+| 1 | **Física** | Transmitir os bits | A rua e a moto | Cabo, fibra, rádio |
 
-**Modelo OSI -Camada 6: Apresentação:**
-* Traduz dados do formato de rede
-* Formato aceito pelas aplicações
-* Aplicação de criptografia
-* Aplicação de compressão
-* Conversão de dados
-* Funciona como uma "camada de tradução"
-* SSL/TLS
-* MIME, JPEG, GIF, PNG
+\* *O TLS não se encaixa perfeitamente em uma única camada. A 6 é a associação didática mais comum.*
 
-**Modelo OSI -Camada 7: Aplicação:**
-* Última camada
-* Fornece serviços de rede para aplicações do usuário
-* Camada mais próxima do usuário
-* Interface entre o software de aplicação e as funções de rede
-* Protocolos mais alto nível
-* HTTP, HTTPS, Websockets, gRPC e etc
+**🧠 Para decorar (da 7 à 1):** **A**na **P**reparou **S**eis **T**ortas **R**echeadas **E** **F**ritas.
 
+**📦 Encapsulamento:** ao descer as camadas, a mensagem ganha embalagens, como uma boneca russa. No destino, elas são abertas na ordem inversa.
 
+```text
+Dados → Segmento (4) → Pacote (3) → Quadro (2) → Bits (1)
+```
+
+**💡 Exemplo:** "o site não abre!" Investigando de baixo para cima:
+
+| Camada | Pergunta | Teste no Linux |
+|---|---|---|
+| 1 e 2 | O link está ativo? | `ip link` |
+| 3 | Chego ao IP do destino? | `ping 192.0.2.10` |
+| 4 | A porta está aberta? | `nc -zv 192.0.2.10 443` |
+| 7 | O nome resolve? | `dig exemplo.com` |
+| 7 | A aplicação responde? | `curl -I https://exemplo.com` |
+
+> ⚠️ Ping sem resposta nem sempre é defeito: muitos firewalls bloqueiam ICMP. Confirme testando a porta.
+
+---
+
+## 🧩 Como tudo se conecta
+
+1. **Aula 1:** passe a olhar para o todo.
+2. **Aula 2:** o todo é feito de componentes, guiados por requisitos.
+3. **Aula 3:** os componentes conversam por protocolos.
+4. **Aula 4:** o OSI mostra em qual camada cada parte da conversa acontece.
+
+## ✅ Teste rápido
+
+1. "O sistema deve responder em até 200 ms" é requisito funcional ou não funcional?
+2. TCP ou UDP para uma chamada de voz ao vivo? Por quê?
+3. O ping funciona, mas a porta 443 recusa a conexão. Por qual camada você começa a investigar?
+
+<details>
+<summary>Ver respostas</summary>
+
+1. Não funcional: descreve *quão bem* o sistema faz algo.
+2. Em geral, UDP: um pacote atrasado já não serve, então é melhor seguir em frente do que esperar o reenvio.
+3. Pela camada 4: a 3 já respondeu. Verifique se o serviço está escutando na porta e se o firewall a libera.
+
+</details>

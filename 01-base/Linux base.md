@@ -4,120 +4,143 @@
 
 ### Aula 1 – Introdução sobre o curso
 
+**Em uma frase:** Linux é o kernel, o núcleo que faz a ponte entre o hardware e os programas.
+
+**🎭 Analogia:** pense em um restaurante.
+
+| Restaurante | Linux | Papel |
+|---|---|---|
+| Cozinha | Hardware | Onde o trabalho pesado acontece |
+| Gerente | Kernel | Decide quem usa o fogão, e quando |
+| Garçom | Shell (Bash) | Leva o seu pedido e traz a resposta |
+| Cliente | Você e os programas | Faz os pedidos |
+
+**Pontos-chave**
+
+- O kernel foi criado por Linus Torvalds em 1991 e tem código aberto.
+- Está em servidores, nuvem, containers, celulares Android e supercomputadores.
+- Em servidores, o terminal é a principal ferramenta de trabalho.
+
+**💻 Exemplo:** faça seus primeiros pedidos ao garçom.
+
+```bash
+whoami      # quem sou eu?
+pwd         # em que diretório estou?
+uname -r    # qual é a versão do kernel?
+```
+
+---
+
 ## 📅 29/12/2026
 
 ### Aula 2 – O que são distribuições?
 
-#### 1. O que é Kernel e Shell?
+**Em uma frase:** uma distribuição é o kernel Linux somado a ferramentas, gerenciador de pacotes e configurações, tudo pronto para uso.
 
-- **Kernel (núcleo):** É a parte central do sistema operacional. Responsável por gerenciar o hardware, memória, processador, dispositivos e processos, permitindo a comunicação entre o software e o hardware.
-- **Shell (interpretador de comandos):** É a interface que permite ao usuário interagir com o sistema operacional por meio de comandos. Recebe os comandos, interpreta e solicita ao Kernel que execute as operações.
+**🍕 Analogia:** o kernel é a massa da pizza. Cada distribuição usa essa base e escolhe o próprio recheio.
 
-![Imagem 1](../img/Linux/01.png)
+| Família | Exemplos | Pacote | Gerenciador |
+|---|---|---|---|
+| Red Hat | RHEL, CentOS, AlmaLinux, Rocky, Fedora | `.rpm` | `dnf` / `yum` |
+| Debian | Debian, Ubuntu, Mint | `.deb` | `apt` |
+| SUSE | SLES, openSUSE | `.rpm` | `zypper` |
 
-#### 2. O que é uma distribuição e o que ela faz?
+**Pontos-chave**
 
-**Distribuição Linux:** É um sistema operacional baseado no Kernel Linux, que reúne o Kernel, ferramentas, bibliotecas, gerenciador de pacotes e aplicativos.
+- O que mais muda entre elas é o gerenciador de pacotes, o ciclo de suporte e o público-alvo.
+- Comandos básicos como `ls`, `cd` e `cp` funcionam praticamente igual em todas.
 
-Sua função é fornecer um ambiente completo e pronto para utilização, facilitando a instalação, configuração e administração do sistema.
+**💻 Exemplo:** descubra o sabor da sua pizza e instale o mesmo programa em duas famílias.
 
-![Imagem 2](../img/Linux/02.png)
+```bash
+cat /etc/os-release     # mostra a distribuição e a versão
 
-**Exemplos de distribuições:** Red Hat Enterprise Linux (RHEL), Rocky Linux, Ubuntu, Debian e Fedora.
+sudo dnf install tree   # família Red Hat (pode exigir o repositório EPEL)
+sudo apt install tree   # família Debian
+```
 
-![Imagem 3](../img/Linux/03.png)
+---
 
 ## 📅 30/12/2026
 
 ### Aula 3 – CentOS 7
 
-### CentOS descontinuado (EOL)
+**Em uma frase:** o CentOS 7 era a versão gratuita e compatível do Red Hat Enterprise Linux 7 (RHEL 7).
 
-O CentOS foi descontinuado, mas ainda é amplamente utilizado em ambientes corporativos e continuará funcionando por algum tempo.
+**🚙 Analogia:** é aquele carro antigo e confiável. Rodou anos sem reclamar, mas a fábrica não produz mais peças.
 
-**Você pode continuar utilizando o CentOS durante o treinamento**, sem maiores problemas. Os conhecimentos apresentados são aplicáveis a praticamente qualquer distribuição Linux, especialmente às distribuições baseadas em Red Hat.
+**Ficha técnica**
 
-> **Observação:** O CentOS 7 encerrou seu ciclo de vida (End of Life - EOL) em 30/06/2024 e não recebe mais atualizações oficiais de segurança.
+| Item | CentOS 7 |
+|---|---|
+| Lançamento | Julho de 2014 |
+| Kernel | 3.10 |
+| Gerenciador de pacotes | `yum` |
+| Sistema de arquivos padrão | XFS |
+| Firewall padrão | `firewalld` |
+| Fim do suporte | 30/06/2024 |
 
-## Rocky Linux
+**Pontos-chave**
 
-Caso prefira utilizar um sistema mais recente e com suporte ativo, recomendo uma distribuição compatível com Red Hat Enterprise Linux (RHEL), como o Rocky Linux.
+- A grande novidade foi o **systemd**, que trouxe o comando `systemctl` para gerenciar serviços.
+- Ainda aparece em servidores legados, mas não recebe mais correções de segurança.
 
-- [**Download Rocky Linux**](https://rockylinux.org/download)
-
-## Download do CentOS 7
-
-Alguns repositórios oficiais foram descontinuados, dificultando o download das imagens ISO do CentOS 7.
-
-Uma alternativa é utilizar o FTP da Unicamp, que disponibiliza as imagens ISO:
-
-- [**Download CentOS 7 - FTP Unicamp**](https://ftp.unicamp.br/pub/centos/7/isos/x86_64/)
-
-## Corrigindo o erro: Could not resolve host: mirrorlist.centos.org
-
-Ao executar comandos utilizando o `yum` em uma instalação limpa do CentOS 7, você poderá encontrar o seguinte erro:
-
-### Mensagem de erro
+**💻 Exemplo:** instale e ligue um servidor web.
 
 ```bash
-[root@localhost yum.repos.d]# yum update
-
-Loaded plugins: fastestmirror
-Loading mirror speeds from cached hostfile
-
-Could not retrieve mirrorlist
-http://mirrorlist.centos.org/?release=7&arch=x86_64&repo=os&infra=stock
-
-error was
-14: curl#6 - "Could not resolve host: mirrorlist.centos.org; Unknown error"
-
-One of the configured repositories failed (Unknown),
-and yum doesn't have enough cached data to continue.
+sudo yum install httpd
+sudo systemctl enable --now httpd    # inicia agora e em todo boot
+systemctl status httpd
 ```
 
-### Causa do problema
+> ⚠️ Com o fim do suporte, os repositórios originais saíram do ar. Para o `yum` funcionar, é preciso apontá-lo para `vault.centos.org`. Use apenas em laboratório ou durante uma migração.
 
-Esse problema ocorre porque os endereços antigos dos repositórios e servidores de mirrors do CentOS 7 foram descontinuados.
+---
 
-Para solucionar, podemos alterar os arquivos de configuração dos repositórios (`.repo`), substituindo os endereços antigos pelos repositórios mantidos no **CentOS Vault**.
+## 📅 31/12/2026
 
-### Solução
+### Aula 4 – CentOS 8 e 9
 
-Execute os comandos abaixo em um terminal com privilégios de `root`:
+**Em uma frase:** foi aqui que o CentOS mudou de papel, deixando de ser uma cópia do RHEL para se tornar uma prévia dele.
+
+**🍞 Analogia:** pense em uma padaria.
+
+- **Fedora:** a cozinha de testes, onde nascem as receitas novas.
+- **CentOS Stream:** a fornada que sai um pouco antes da versão oficial.
+- **RHEL:** o pão na vitrine, com garantia da casa.
+- **AlmaLinux e Rocky Linux:** padarias vizinhas com um pão compatível e gratuito.
+
+**Comparativo**
+
+| Item | CentOS Linux 8 | CentOS Stream 9 |
+|---|---|---|
+| Lançamento | Setembro de 2019 | Dezembro de 2021 |
+| Kernel | 4.18 | 5.14 |
+| Relação com o RHEL | Vem **depois** (cópia) | Vem **antes** (prévia) |
+| Fim do suporte | 31/12/2021 | Previsto para 2027 |
+
+**Pontos-chave**
+
+- O `dnf` substituiu o `yum`, que continua existindo como atalho.
+- O Podman passou a ser a ferramenta de containers no lugar do Docker.
+- Não existe "CentOS Linux 9": na versão 9, só há o **CentOS Stream 9**.
+- Na versão 9, o login de root por senha via SSH vem bloqueado por padrão.
+
+**💻 Exemplo:** confira a versão e rode um container com Podman.
 
 ```bash
-# 1. Substituir mirror.centos.org por vault.centos.org
-sed -i 's/mirror.centos.org/vault.centos.org/g' /etc/yum.repos.d/*
-
-# 2. Habilitar as configurações de baseurl
-sed -i 's/^#.*baseurl=http/baseurl=http/g' /etc/yum.repos.d/*
-
-# 3. Desabilitar as configurações de mirrorlist
-sed -i 's/^mirrorlist=http/#mirrorlist=http/g' /etc/yum.repos.d/*.repo
+cat /etc/centos-release     # ex.: CentOS Stream release 9
+sudo dnf install podman
+podman run --rm quay.io/podman/hello
 ```
 
-### Validando a configuração
+---
 
-Após executar os comandos, limpe o cache do `yum` e atualize os metadados dos repositórios:
+## 🧠 Resumo
 
-```bash
-yum clean all
-yum makecache
-yum update
-```
-
-Se tudo estiver configurado corretamente, o `yum` voltará a utilizar os repositórios disponíveis no CentOS Vault.
-
-> **Importante:** O CentOS Vault disponibiliza pacotes históricos, mas não fornece atualizações de segurança. Para ambientes de produção, considere migrar para Rocky Linux ou outra distribuição com suporte ativo.
-
-## 📅 /12/2026
-
-### Aula 4 – Aviso
-
-### Aula 5 – Instalação do CentOS 7
-
-### Aula 6 – Instalação CentOS 7 - ATUALIZADO
-
-### Aula 7 – Instalação do Rocky Linux
-
-
+| Aula | Para lembrar |
+|---|---|
+| 1 – Introdução | O kernel é o gerente, o shell é o garçom |
+| 2 – Distribuições | Mesma massa, recheios diferentes |
+| 3 – CentOS 7 | Carro antigo: `yum`, `systemctl` e sem suporte |
+| 4 – CentOS 8 e 9 | De cópia a prévia do RHEL: `dnf`, Podman e Stream |

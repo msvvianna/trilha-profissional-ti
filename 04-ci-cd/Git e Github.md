@@ -1,832 +1,449 @@
-# Git e Github
+# 🧑‍🍳 Git e GitHub: o caderno de receitas que nunca esquece
+
+> **A ideia:** seu projeto é um caderno de receitas. O **Git** guarda cada versão do caderno. O **GitHub** é a estante online onde ele fica compartilhado.
+>
+> Os exemplos formam **uma história contínua**: rode na ordem, da Aula 4 à 20, e você terá um repositório completo.
+
+| Dia | Aulas | Tema |
+|---|---|---|
+| 28/12/2026 | 1 a 6 | Fundamentos |
+| 29/12/2026 | 7 a 12 | Branches e histórico |
+| 30/12/2026 | 13 a 18 | Tags, GitHub e conflitos |
+| 31/12/2026 | 19 e 20 | Fetch e log |
+
+---
 
 ## 📅 28/12/2026
 
 ### Aula 1 – Introdução do Módulo
 
+🎯 **O que é:** a visão geral. Git e GitHub **não são a mesma coisa**.
+
+🍰 **Na cozinha:** Git é o caderno com histórico, na sua casa. GitHub é a estante pública onde outros cozinheiros leem e colaboram.
+
+| Git | GitHub |
+|---|---|
+| Programa instalado na máquina | Serviço na internet |
+| Funciona offline | Precisa de conexão |
+| Controla versões | Hospeda repositórios e facilita a colaboração |
+
+💡 **Exemplo:** você salva versões no avião, sem internet (Git), e publica ao pousar (GitHub).
+
 ### Aula 2 – Introdução ao Git
 
-#### 1. Introdução ao Git
+🎯 **O que é:** um sistema de controle de versão **distribuído**: cada clone normal tem o histórico completo.
 
-O **Git** é um sistema de controle de versão distribuído utilizado para acompanhar alterações em arquivos e códigos-fonte durante o desenvolvimento de projetos.
+🍰 **Na cozinha:** adeus `bolo_final.txt`, `bolo_final_v2.txt` e `bolo_agora_vai.txt`. É um arquivo só, com todas as versões guardadas.
 
-Ele permite:
+💡 **Exemplo:** o caminho de uma mudança.
 
-- Registrar o histórico de alterações.
-- Recuperar versões anteriores de arquivos.
-- Trabalhar em equipe simultaneamente.
-- Criar diferentes versões de um projeto.
-- Controlar quem realizou cada alteração.
-
-**Exemplo:** Git é muito utilizado por desenvolvedores e profissionais DevOps para controlar versões de aplicações, scripts e arquivos YAML do Kubernetes.
-
-#### 2. Ferramentas centralizadas e descentralizadas
-
-Existem dois modelos principais de controle de versão:
-
-**Centralizado (CVCS)**
-
-Possui um servidor central onde fica armazenado o histórico do projeto. Os usuários precisam se conectar ao servidor para acessar e compartilhar alterações.
-
-Exemplo: SVN (Subversion).
-
-**Descentralizado ou distribuído (DVCS)**
-
-Cada desenvolvedor possui uma cópia completa do repositório, incluindo o histórico de alterações. É possível trabalhar localmente e sincronizar posteriormente com o servidor remoto.
-
-Exemplo: Git.
-
-| Característica          | Centralizado     | Descentralizado |
-|-------------------------|------------------|-----------------|
-| Histórico               | Servidor central | Cada cópia      |
-| Trabalho offline        | Limitado         | Sim             |
-| Dependência do servidor | Maior            | Menor           |
-| Exemplo                 | SVN              | Git             |
-
-#### 3. Repositório local e remoto
-
-Um repositório é o local onde ficam armazenados os arquivos e o histórico de alterações de um projeto.
-
-- **Repositório local:** fica armazenado no computador do desenvolvedor. Permite criar arquivos, realizar commits e trabalhar sem conexão com a internet.
-- **Repositório remoto:** fica hospedado em um servidor ou plataforma, como GitHub, GitLab ou Bitbucket. Permite compartilhar o projeto e trabalhar em equipe.
-
-Principais comandos:
-
-```bash
-git clone URL # Clona um repositório remoto
-git pull # Atualiza o repositório local
-git push # Envia alterações para o remoto
-git fetch # Busca atualizações do remoto
+```text
+Diretório de trabalho  --git add-->  Staging  --git commit-->  Repositório
+      (bancada)                      (bandeja)                  (caderno)
 ```
-
-#### 4. Commit
-
-O **commit** é o registro de um conjunto de alterações realizadas no repositório.
-
-Cada commit possui:
-
-- Identificador único (hash).
-- Autor da alteração.
-- Data e horário.
-- Mensagem descrevendo a mudança.
-- Referência ao estado anterior do projeto.
-
-Exemplo:
-
-```bash
-git add arquivo.txt
-git commit -m "Adiciona arquivo de configuração"
-```
-
-O commit registra as alterações no repositório local. Para enviá-las ao repositório remoto, utilizamos:
-
-```bash
-git push
-```
-
-#### 5. Branches (Ramificações)
-
-Branches são ramificações do projeto que permitem desenvolver funcionalidades, corrigir erros e realizar testes sem modificar diretamente a versão principal.
-
-Exemplo de utilização:
-
-- *main*: versão principal e estável do projeto.
-- *develop*: desenvolvimento de novas funcionalidades.
-- *feature*: implementação de novas funcionalidades.
-- *hotfix*: correção urgente de problemas.
-
-Principais comandos:
-
-```bash
-git branch # Lista as branches
-git branch feature-login # Cria uma branch
-git switch feature-login # Acessa uma branch
-git merge feature-login # Integra alterações
-git branch -d feature-login # Exclui uma branch
-```
-
-![Imagem 1](../img/Git_e_Github/01.png)
-
-### Resumo dos principais conceitos
-
-| Conceito    | Significado                                          |
-|-------------|------------------------------------------------------|
-| Git         | Sistema de controle de versão.                       |
-| Repositório | Local onde ficam os arquivos e histórico do projeto. |
-| Local       | Repositório armazenado no computador.                |
-| Remoto      | Repositório hospedado em um servidor.                |
-| Commit      | Registro de alterações realizadas.                   |
-| Branch      | Ramificação independente do projeto.                 |
-| Push        | Envia alterações para o remoto.                      |
-| Pull        | Busca e integra atualizações do remoto.              |
-| Merge       | Combina alterações de diferentes branches.           |
-| Clone       | Cria uma cópia local de um repositório remoto.       |
-
-**Para memorizar:** Git controla o histórico das alterações, commit registra as mudanças, branch permite trabalhar em paralelo, push envia alterações e pull atualiza o repositório local.
-
-**Dica para sua carreira DevOps:** dominar Git é fundamental para trabalhar com pipelines CI/CD, GitOps, Kubernetes, OpenShift e versionamento de arquivos de infraestrutura.
 
 ### Aula 3 – Como instalar o Git na sua máquina
 
-**Windows:** 
-```bash
-winget install --id Git.Git -e --source winget
-```
+🎯 **O que é:** colocar o Git no computador e conferir a versão.
 
-**Linux:** 
-```bash
-sudo dnf install git -y
+🍰 **Na cozinha:** comprar o fogão antes de cozinhar.
+
+💡 **Exemplo:** use só a linha do seu sistema.
+
+```console
+$ sudo dnf install git          # AlmaLinux, RHEL, Fedora
+$ sudo apt install git          # Debian, Ubuntu
+$ brew install git              # macOS (com Homebrew)
+$ winget install Git.Git        # Windows
+
+$ git --version                 # confere a instalação
 ```
 
 ### Aula 4 – Configuração Inicial e Primeiro Repositório Git
-Configuração inicial:
+
+🎯 **O que é:** dizer ao Git quem você é e transformar uma pasta em repositório.
+
+🍰 **Na cozinha:** escrever seu nome na capa e abrir o caderno na primeira página.
+
+💡 **Exemplo:**
 
 ```bash
-git config --list # Listar configurações
-git config --global user.name "Marcos Santana Viana" # Configurar o usuario
-git config --global user.email "msvvianna@gmail.com" # Configurar o e-mail
-git config --global core.editor code # Escolher o editor
-git config --global init.defaultBranch main # Definir a Branch default
-git config --list
-```
-Escopo de configuração:
+git config --global user.name "Seu Nome"
+git config --global user.email "voce@exemplo.com"
+git config --global init.defaultBranch main
 
-**Global:** Somente para o usuario que configurou
-```bash
-cat ~/.gitconfig
-```
-
-**Escopo de Sistema:** Configuração para todos os usuários
-```bash
-sudo git config --system core.editor vim
-```
-
-**Escopo de projeto:** Configuração para um projeto especifico
-
-**Hierarquia:** Escopo de projeto > Escopo de Usuario > Escopo de sistema
-
-**Primeiro repositório:**
-```bash
-mkdir -p /aula/repositorio
+mkdir receitas
+cd receitas
 git init
-cd .git
-ls
 ```
+
+> 🔎 O `git init` cria a pasta oculta `.git`, onde mora todo o histórico. Apagou a `.git`, apagou o histórico local.
 
 ### Aula 5 – Gerenciamento de Arquivos
 
+🎯 **O que é:** acompanhar os arquivos e escolher o que entra na próxima versão.
+
+🍰 **Na cozinha:** o `git add` põe o prato na bandeja. Ele ainda não foi servido.
+
+💡 **Exemplo:**
+
 ```bash
-cd /aula/repositorio
-touch arquivo.txt
-git status
-git add .
-git commit -m "Adicionado arquivo txt"
+echo "acucar: 1 xicara" > bolo.txt
+git status              # bolo.txt aparece como "untracked"
+git add bolo.txt
+git status              # agora está pronto para o commit
 ```
+
+| Quero... | Comando |
+|---|---|
+| Ver o que mudou | `git diff` |
+| Tirar da bandeja, mantendo a mudança | `git restore --staged arquivo` |
+| ⚠️ Descartar a mudança ainda não preparada | `git restore arquivo` |
+| Renomear | `git mv antigo novo` |
+| Remover | `git rm arquivo` |
 
 ### Aula 6 – Gerenciamento de Commits
 
-# Comandos Git: aula prática
+🎯 **O que é:** o commit é uma **foto do projeto**, com autor, data, mensagem e um código único (hash).
 
-Comandos usados na aula, em ordem lógica de execução, com uma breve explicação de cada um.
+🍰 **Na cozinha:** tirar a foto do prato e colar no caderno com uma legenda.
 
-## 1. Preparando o ambiente
-
-```bash
-mkdir -p aula/repositorio
-```
-Cria a pasta `repositorio` dentro de `aula`. O `-p` cria também as pastas intermediárias que não existirem.
+💡 **Exemplo:**
 
 ```bash
-cd aula/repositorio
+git commit -m "Adiciona receita de bolo"
+
+echo "farinha: 2 xicaras" >> bolo.txt
+git add bolo.txt
+git commit -m "Adiciona farinha"
+git commit --amend -m "Adiciona farinha ao bolo"   # corrige a última legenda
 ```
-Entra na pasta criada.
 
-```bash
-touch arquivo.txt
-```
-Cria um arquivo vazio (se ele já existir, apenas atualiza a data de modificação).
-
-> **Atenção:** na aula, o `touch` foi executado antes do `git init`. A ordem não importa: o Git só passa a controlar o arquivo depois do `git add`.
-
-## 2. Criando o repositório e o primeiro commit
-
-```bash
-git init
-```
-Transforma a pasta atual em um repositório Git, criando a subpasta oculta `.git`, onde fica todo o histórico.
-
-```bash
-git add .
-```
-Adiciona à *staging area* (área de preparação) as alterações da pasta atual e das subpastas, incluindo arquivos novos.
-
-```bash
-git commit -m "Adicionado arquivo.txt"
-```
-Grava no histórico o que está na staging area. O `-m` informa a mensagem do commit.
-
-```bash
-git status
-```
-Mostra a branch atual e a situação dos arquivos: modificados, preparados para commit ou não rastreados. A mensagem `nothing to commit, working tree clean` indica que não há nada pendente.
-
-## 3. Alterando o arquivo
-
-```bash
-echo "Oi teste 2" >> arquivo.txt
-```
-Acrescenta o texto ao final do arquivo. Com `>>` o conteúdo é mantido; com um único `>` ele seria sobrescrito.
-
-```bash
-ls
-```
-Lista os arquivos da pasta.
-
-```bash
-git status
-```
-Agora mostra `arquivo.txt` como `modified`, em *Changes not staged for commit*: foi alterado, mas ainda não passou pelo `git add`.
-
-```bash
-git add .
-git commit -m "Nova alteração no arquivo.txt"
-```
-Prepara a alteração e a grava em um novo commit.
-
-## 4. Commit rápido
-
-```bash
-echo "Novo teste" >> arquivo.txt
-git commit -a -m "Commit rapido para o rquivo.txt"
-```
-O `-a` prepara automaticamente os arquivos modificados ou removidos, dispensando o `git add`. Só vale para arquivos **já rastreados**: arquivos novos ainda precisam do `git add`.
-
-## 5. Editando e removendo uma linha
-
-```bash
-vim arquivo.txt
-```
-Abre o arquivo no editor Vim. Na aula, o texto `Oi teste 2` foi apagado, deixando uma linha em branco no lugar.
-
-```bash
-git commit -a -m "Removendo uma linha do arquivo.txt"
-```
-Grava essa edição em um novo commit (`8d6d65f`).
-
-## 6. Consultando o histórico
-
-```bash
-git log -p arquivo.txt
-```
-Lista os commits que alteraram o arquivo, do mais recente para o mais antigo. O `-p` exibe também o que mudou em cada um: `+` é linha adicionada e `-` é linha removida. Para sair, pressione `q`.
-
-## 7. Visitando um commit antigo
-
-```bash
-git checkout e631eeda572a8715a53b627de495851f1e4773d8
-```
-Coloca os arquivos no estado daquele commit. O Git entra em *detached HEAD*, ou seja, fora de qualquer branch: ideal para consultar. Os primeiros caracteres do hash já bastam (`git checkout e631eed`).
-
-```bash
-cat arquivo.txt
-```
-Exibe o conteúdo do arquivo, aqui na versão antiga, com as duas linhas.
-
-```bash
-git checkout main
-```
-Volta para a branch `main`, no commit mais recente. Equivalente moderno: `git switch main`.
-
-## 8. Desfazendo commits
-
-```bash
-git reset --soft HEAD~1
-```
-Desfaz o último commit, mas **mantém as alterações** na staging area, prontas para um novo commit. `HEAD~1` significa "um commit antes do atual".
-
-```bash
-git status
-```
-Confirma que a alteração continua lá, em *Changes to be committed*.
-
-```bash
-git reset --hard
-```
-**Descarta** as alterações não commitadas dos arquivos rastreados e volta ao último commit. Sem informar um commit, usa o `HEAD` atual, que na aula já era o `e631eed`. Por isso o `cat` final mostrou de novo as duas linhas.
-
-> **Cuidado:** o que nunca foi commitado e é descartado com `--hard` normalmente não pode ser recuperado. Já um commit desfeito, como o `8d6d65f`, ainda pode ser localizado por um tempo com `git reflog`.
-
-### Tipos de reset
-
-| Comando | Desfaz o commit | Staging area | Arquivos |
-|---|---|---|---|
-| `git reset --soft HEAD~1` | Sim | Mantém | Mantém |
-| `git reset HEAD~1` (padrão, `--mixed`) | Sim | Limpa | Mantém |
-| `git reset --hard HEAD~1` | Sim | Limpa | **Descarta as alterações** |
-
-## Resumo rápido
-
-| Comando | O que faz |
+| Quero... | Comando |
 |---|---|
-| `git init` | Cria o repositório |
-| `git status` | Mostra a situação dos arquivos |
-| `git add .` | Prepara as alterações para o commit |
-| `git commit -m "msg"` | Grava as alterações preparadas |
-| `git commit -a -m "msg"` | Prepara e grava arquivos já rastreados |
-| `git log -p <arquivo>` | Mostra o histórico com as diferenças |
-| `git checkout <hash>` | Visita um commit antigo |
-| `git checkout main` | Volta para a branch `main` |
-| `git reset --soft HEAD~1` | Desfaz o último commit e mantém as alterações |
-| `git reset --hard` | Descarta alterações não commitadas |
+| Anular um commit criando outro (seguro) | `git revert <hash>` |
+| Desfazer o último commit e manter tudo preparado | `git reset --soft HEAD~1` |
+| ⚠️ Desfazer o último commit e **perder** as mudanças | `git reset --hard HEAD~1` |
+
+> 🔎 `--amend` e `reset` reescrevem o histórico. Em commits já compartilhados, prefira `revert`.
+
+---
 
 ## 📅 29/12/2026
 
 ### Aula 7 – Ignorando arquivos com .gitignore
 
+🎯 **O que é:** a lista do que o Git deve fingir que não viu: senhas, logs, arquivos temporários.
+
+🍰 **Na cozinha:** a lista do que não vai para o caderno, como a casca do ovo e a senha do cofre.
+
+💡 **Exemplo:**
+
 ```bash
-cd aula/repositorio
-touch data.log
-mkdir -p /bin
-touch aula/repositorio/bin/teste.exe
-echo "*.log" > .gitignore
-echo "bin/" >> .gitignore 
-
-~/aula/repositorio main ❯ git status
-On branch main
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	.gitignore
-
-nothing added to commit but untracked files present (use "git add" to track)
-
+echo "SENHA=123" > .env
+printf ".env\n*.log\nnode_modules/\n" > .gitignore
+git status              # o .env não aparece
+git add .gitignore
+git commit -m "Adiciona gitignore"
 ```
----
 
-## Aula 8 – Branches: introdução
+> 🔎 O `.gitignore` só vale para arquivos **ainda não rastreados**. Se já entrou, use `git rm --cached arquivo`. Se era uma senha já publicada, troque a senha: ela continua no histórico.
 
-Uma **branch** é um ponteiro móvel para um commit. Criar uma branch não copia os arquivos do projeto, por isso é uma operação rápida e barata.
+### Aula 8 – Branches: introdução
 
-- A cada novo commit, a branch atual avança para ele.
-- O **HEAD** indica onde você está, normalmente apontando para a branch atual.
-- A branch principal costuma se chamar `main` (ou `master`, em repositórios mais antigos).
+🎯 **O que é:** uma linha paralela de desenvolvimento. Tecnicamente, é só um ponteiro leve para um commit.
 
-**Para que serve:** desenvolver funcionalidades, corrigir bugs e fazer testes de forma isolada, sem afetar a branch principal.
+🍰 **Na cozinha:** uma cozinha de testes. Se o bolo de pimenta der errado, o cardápio oficial segue intacto.
+
+💡 **Exemplo:**
 
 ```text
-          D---E   feature
-         /
-A---B---C---F     main
+main        A---B---C
+                     \
+cobertura             D---E
 ```
 
-## Aula 9 – Gerenciamento básico de branches
+### Aula 9 – Gerenciamento básico de branches
 
-| Ação | Comando |
-|------|---------|
-| Listar branches locais | `git branch` |
-| Listar locais e remotas | `git branch -a` |
-| Ver o último commit de cada branch | `git branch -v` |
-| Criar uma branch | `git branch feature` |
-| Trocar de branch | `git switch feature` |
-| Criar e já trocar | `git switch -c feature` |
+🎯 **O que é:** criar, listar, trocar, renomear e apagar branches.
+
+🍰 **Na cozinha:** abrir, visitar e fechar cozinhas de teste.
+
+💡 **Exemplo:**
+
+```bash
+git switch -c cobertura         # cria e entra
+echo "chocolate" > cobertura.txt
+git add cobertura.txt
+git commit -m "Adiciona cobertura"
+git branch                      # lista; o * marca onde você está
+git switch main                 # volta para a principal
+```
+
+| Quero... | Comando |
+|---|---|
 | Renomear a branch atual | `git branch -m novo-nome` |
-| Listar branches já mescladas na atual | `git branch --merged` |
-| Listar branches ainda não mescladas | `git branch --no-merged` |
-| Excluir uma branch já mesclada | `git branch -d feature` |
-| Forçar a exclusão | `git branch -D feature` |
-| Enviar ao remoto e configurar o upstream | `git push -u origin feature` |
-| Excluir a branch no remoto | `git push origin --delete feature` |
+| Apagar uma branch já mesclada | `git branch -d nome` |
+| ⚠️ Apagar mesmo sem mesclar | `git branch -D nome` |
 
-> `git checkout feature` e `git checkout -b feature` são as formas antigas de `git switch` e continuam funcionando.
+> 🔎 Em materiais mais antigos você verá `git checkout -b nome`, que equivale a `git switch -c nome`.
 
-> `git branch -D` exclui a branch mesmo com commits não mesclados. Confira antes com `git branch --no-merged`.
+### Aula 10 – Merge
 
-## Aula 10 – Merge
+🎯 **O que é:** juntar o trabalho de uma branch em outra.
 
-O **merge** integra o histórico de uma branch em outra. Execute o comando a partir da branch que vai **receber** as alterações:
+🍰 **Na cozinha:** a cobertura foi aprovada e entra no cardápio oficial.
+
+💡 **Exemplo:** vá para a branch que vai **receber** as mudanças.
 
 ```bash
 git switch main
-git merge feature
+git merge cobertura
+git branch -d cobertura
 ```
 
-### Tipos de merge
+> 🔎 Se a `main` não andou, o Git só avança o ponteiro (**fast-forward**). Se as duas andaram, ele cria um **commit de merge**.
 
-**Fast-forward:** a `main` não teve commits novos desde a criação da branch. O Git apenas avança o ponteiro, sem criar um commit de merge.
+### Aula 11 – Rebase
+
+🎯 **O que é:** reaplicar seus commits em cima da versão mais nova de outra branch, deixando o histórico em linha reta.
+
+🍰 **Na cozinha:** o cardápio mudou enquanto você testava. Você refaz seu teste partindo do cardápio novo.
 
 ```text
-Antes:   A---B (main)---C---D (feature)
-Depois:  A---B---C---D (main, feature)
+Antes:   A---B---C  main          Depois:   A---B---C  main
+              \                                      \
+               D  recheio                             D'  recheio
 ```
 
-**Three-way merge:** as duas branches avançaram. O Git compara as duas pontas com o ancestral comum e cria um **commit de merge**, com dois pais.
-
-```text
-          D---E       feature
-         /     \
-A---B---C---F---M     main
-```
-
-Para criar um commit de merge mesmo quando o fast-forward é possível:
+💡 **Exemplo:**
 
 ```bash
-git merge --no-ff feature
-```
+git switch -c recheio
+echo "morango" > recheio.txt
+git add recheio.txt
+git commit -m "Adiciona recheio"
 
-### Resolvendo conflitos
-
-Conflitos ocorrem quando as duas branches alteram o mesmo trecho de um arquivo. O Git marca o ponto:
-
-```text
-<<<<<<< HEAD
-conteúdo da branch atual
-=======
-conteúdo da branch feature
->>>>>>> feature
-```
-
-1. Veja os arquivos em conflito com `git status`.
-2. Edite cada arquivo, escolha o conteúdo final e remova os marcadores.
-3. Adicione e conclua:
-
-```bash
-git add arquivo.txt
-git commit
-```
-
-Para desistir e voltar ao estado anterior:
-
-```bash
-git merge --abort
-```
-
-## Aula 11 – Rebase
-
-O **rebase** reaplica os commits de uma branch sobre uma nova base, deixando o histórico **linear**, sem commit de merge.
-
-```bash
-git switch feature
-git rebase main
-```
-
-```text
-Antes:
-          D---E       feature
-         /
-A---B---C---F         main
-
-Depois:
-              D'---E' feature
-             /
-A---B---C---F         main
-```
-
-`D'` e `E'` são commits **novos**, com hashes diferentes dos originais. Depois do rebase, a `main` pode receber a branch por fast-forward:
-
-```bash
 git switch main
-git merge feature
-```
+echo "forno: 180 graus" > dicas.txt
+git add dicas.txt
+git commit -m "Adiciona dicas"
 
-### Conflitos no rebase
-
-Os commits são reaplicados um a um, então pode haver conflito em mais de um deles.
-
-```bash
-git add arquivo.txt
-git rebase --continue   # segue para o próximo commit
-git rebase --skip       # descarta o commit atual
-git rebase --abort      # cancela e volta ao estado inicial
-```
-
-### Rebase interativo
-
-Permite reorganizar os commits antes de compartilhá-los:
-
-```bash
-git rebase -i HEAD~3
-```
-
-| Opção | Efeito |
-|-------|--------|
-| `pick` | Mantém o commit |
-| `reword` | Altera a mensagem |
-| `edit` | Pausa para alterar o commit |
-| `squash` | Une ao commit anterior e combina as mensagens |
-| `fixup` | Une ao commit anterior e descarta a mensagem |
-| `drop` | Remove o commit |
-
-> **Regra de ouro:** não faça rebase de commits já compartilhados e usados por outras pessoas, porque ele reescreve o histórico. Se precisar atualizar a sua própria branch no remoto, prefira `git push --force-with-lease` a `git push --force`.
-
-## Aula 12 – Cherry-pick
-
-O **cherry-pick** aplica as alterações de commits específicos na branch atual, sem trazer a branch inteira. O resultado é um commit novo, com outro hash.
-
-```bash
-git log --oneline feature   # localizar o hash do commit
+git switch recheio
+git rebase main                 # recheio passa a sair da main atual
 git switch main
-git cherry-pick a1b2c3d
+git merge recheio               # fast-forward, em linha reta
 ```
 
-```text
-          D---E---G   feature
-         /
-A---B---C---F---E'    main   (somente o commit E foi aplicado)
+> ⚠️ **Regra de ouro:** não faça rebase de commits que outras pessoas já estão usando. Ele troca os hashes (o `D` vira `D'`).
+
+| Merge | Rebase |
+|---|---|
+| Preserva o histórico como aconteceu | Deixa o histórico linear |
+| Seguro em branch compartilhada | Melhor na sua branch local |
+
+### Aula 12 – Cherry-pick
+
+🎯 **O que é:** copiar **um commit específico** de outra branch, sem trazer o resto.
+
+🍰 **Na cozinha:** pegar só a cereja do bolo do vizinho.
+
+💡 **Exemplo:** a branch `testes` tem duas ideias, mas só a primeira presta.
+
+```bash
+git switch -c testes
+echo "cereja" > cereja.txt
+git add cereja.txt
+git commit -m "Adiciona cereja"
+echo "pimenta" > pimenta.txt
+git add pimenta.txt
+git commit -m "Adiciona pimenta"
+
+git switch main
+git cherry-pick testes~1        # o penúltimo commit; um hash também serve
+ls                              # tem cereja.txt, não tem pimenta.txt
 ```
-
-| Ação | Comando |
-|------|---------|
-| Aplicar vários commits | `git cherry-pick hash1 hash2` |
-| Aplicar um intervalo, **sem** incluir o hash1 | `git cherry-pick hash1..hash3` |
-| Aplicar um intervalo, incluindo o hash1 | `git cherry-pick hash1^..hash3` |
-| Aplicar sem criar o commit | `git cherry-pick -n hash` |
-| Registrar o hash de origem na mensagem | `git cherry-pick -x hash` |
-| Continuar após resolver um conflito | `git cherry-pick --continue` |
-| Cancelar | `git cherry-pick --abort` |
-
-**Uso típico:** levar uma correção urgente (hotfix) para uma branch de release sem incluir o restante do desenvolvimento.
-
-> Evite o uso em excesso: a mesma alteração passa a existir em commits diferentes, o que dificulta a leitura do histórico.
 
 ---
-
-## Quando usar cada um
-
-| | Merge | Rebase | Cherry-pick |
-|---|-------|--------|-------------|
-| **O que faz** | Une duas branches | Reaplica commits sobre outra base | Copia commits específicos |
-| **Histórico** | Preserva as ramificações | Fica linear | Duplica a alteração em outro commit |
-| **Reescreve commits existentes?** | Não | Sim | Não |
-| **Indicado para** | Integrar branches compartilhadas | Atualizar e limpar uma branch local | Hotfixes e correções pontuais |
-
-## Referências
-
-- [Pro Git (português)](https://git-scm.com/book/pt-br/v2)
-- [Documentação oficial do Git](https://git-scm.com/docs)
 
 ## 📅 30/12/2026
 
 ### Aula 13 – Git tag
 
-Tag é um nome fixo que aponta para um commit específico. Serve para marcar versões (`v1.0.0`). Diferente da branch, ela não avança com novos commits.
+🎯 **O que é:** uma etiqueta fixa em um commit, normalmente para marcar versões.
 
-| Tipo | O que guarda | Quando usar |
-|---|---|---|
-| Leve | Só o nome e o commit | Marcação pessoal ou temporária |
-| Anotada (`-a`) | Autor, data e mensagem | Releases (recomendada) |
+🍰 **Na cozinha:** o selo "1ª edição" na capa do livro. A branch anda, a tag fica parada.
 
-**Exemplo**
+💡 **Exemplo:**
 
 ```bash
-# Criar tag anotada no commit atual
-git tag -a v1.0.0 -m "Primeira versão estável"
-
-# Criar tag em um commit antigo
-git tag -a v0.9.0 a1b2c3d -m "Versão beta"
-
-# Listar e ver detalhes
-git tag
-git show v1.0.0
-
-# Enviar ao remoto (o git push comum não envia tags novas)
-git push origin v1.0.0     # uma tag
-git push origin --tags     # todas
-
-# Apagar
-git tag -d v1.0.0                  # local
-git push origin --delete v1.0.0    # remoto
+git tag -a v1.0.0 -m "Primeira edicao"
+git tag                         # lista as tags
+git show v1.0.0                 # mostra os detalhes
 ```
 
-> **Versionamento semântico:** em `v1.4.2`, 1 = mudança incompatível, 4 = nova funcionalidade, 2 = correção.
-
----
+> 🔎 O padrão `v1.0.0` é **MAIOR.MENOR.CORREÇÃO**: quebra compatibilidade, novidade, conserto.
 
 ### Aula 14 – Repositório local e remoto: introdução
 
-- **Local:** fica na sua máquina, com o histórico completo. Commits funcionam sem internet.
-- **Remoto:** fica em um servidor (GitHub, GitLab, Bitbucket). Serve para compartilhar o código e manter uma cópia fora da máquina.
-- **`origin`:** nome padrão dado ao remoto principal.
+🎯 **O que é:** o **local** fica na sua máquina; o **remoto** fica em um servidor e serve de ponto de encontro.
+
+🍰 **Na cozinha:** seu caderno em casa e a cópia na estante. Eles só se atualizam **quando você manda**.
+
+💡 **Exemplo:**
 
 ```text
-Diretório de trabalho --git add--> Staging --git commit--> Repo local --git push--> Repo remoto
-                                                           Repo local <--git fetch-- Repo remoto
-Diretório de trabalho <------------- git pull (fetch + integração) ------------- Repo remoto
+              git push  ------------>
+Seu PC (local)                         GitHub (remoto = origin)
+              <------------  git fetch / git pull
 ```
 
-| Comando | Função |
-|---|---|
-| `git clone` | Copia um repositório remoto para a máquina |
-| `git push` | Envia commits locais ao remoto |
-| `git fetch` | Baixa as novidades sem alterar seus arquivos |
-| `git pull` | Baixa e integra as novidades na branch atual |
-
-**Exemplo**
-
-```bash
-git remote -v
-# origin  git@github.com:usuario/projeto.git (fetch)
-# origin  git@github.com:usuario/projeto.git (push)
-```
-
----
+> 🔎 `origin` é só o apelido padrão do remoto.
 
 ### Aula 15 – Criando seu repositório no GitHub
 
-1. Acesse o GitHub e clique em **+ > New repository**.
-2. Informe o nome, por exemplo `meu-projeto`.
-3. Escolha **Public** (todos veem) ou **Private** (só convidados).
-4. Se você **já tem um projeto local**, não marque README, `.gitignore` nem licença. Isso evita históricos divergentes no primeiro push.
+🎯 **O que é:** reservar o espaço online do projeto.
+
+🍰 **Na cozinha:** alugar uma prateleira vazia com o seu nome.
+
+💡 **Exemplo:**
+
+1. No GitHub, clique em **+** e depois em **New repository**.
+2. Nome: `receitas`.
+3. Escolha **Public** ou **Private**.
+4. **Não** adicione README, .gitignore nem licença: você já tem um repositório local.
 5. Clique em **Create repository**.
 
-**Autenticação:** o GitHub não aceita a senha da conta no `git push`. Use chave SSH ou um Personal Access Token (HTTPS).
-
-**Exemplo: configurar a chave SSH**
-
-```bash
-# Gerar a chave
-ssh-keygen -t ed25519 -C "seu-email@exemplo.com"
-
-# Exibir a chave pública
-cat ~/.ssh/id_ed25519.pub
-# Copie e cole em: GitHub > Settings > SSH and GPG keys > New SSH key
-
-# Testar
-ssh -T git@github.com
-# Hi usuario! You've successfully authenticated...
-```
-
-> Compartilhe somente o arquivo `.pub`. A chave privada (`id_ed25519`) nunca sai da sua máquina.
-
----
+> 🔎 No terminal, o GitHub não aceita a senha da conta. Use **chave SSH** ou **token de acesso pessoal**.
 
 ### Aula 16 – Adicionando seu repositório local no GitHub
 
-Conecta um projeto que já existe na sua máquina ao repositório vazio criado na aula 15.
+🎯 **O que é:** ligar o local ao remoto e fazer o primeiro envio.
 
-**Exemplo**
+🍰 **Na cozinha:** anotar o endereço da estante e levar o caderno até lá.
+
+💡 **Exemplo:** troque `SEU-USUARIO` pelo seu.
 
 ```bash
-cd meu-projeto
-
-# Se ainda não for um repositório Git
-git init
-git add .
-git commit -m "Primeiro commit"
-
-# Renomear a branch atual para main
-git branch -M main
-
-# Vincular ao GitHub
-git remote add origin git@github.com:usuario/meu-projeto.git
-
-# Enviar e associar a branch local à remota
-git push -u origin main
+git remote add origin git@github.com:SEU-USUARIO/receitas.git
+git remote -v                   # confere o endereço
+git push -u origin main         # -u memoriza o destino
+git push origin v1.0.0          # tags não vão no push comum
 ```
-
-O `-u` só é necessário no primeiro envio da branch. Depois, basta `git push` ou `git pull`.
-
-**Erros comuns**
-
-| Erro | Solução |
-|---|---|
-| `remote origin already exists` | `git remote set-url origin <url>` |
-| `Permission denied (publickey)` | Cadastrar a chave SSH no GitHub (aula 15) |
-| `src refspec main does not match any` | Fazer um commit antes ou conferir o nome da branch |
-
-> Antes do `git add .`, coloque senhas, `.env` e chaves no `.gitignore`.
-
----
 
 ### Aula 17 – Trabalhando com repositório remoto
 
-Rotina: atualizar, criar branch, commitar, enviar e abrir um Pull Request.
+🎯 **O que é:** o dia a dia: baixar novidades, trabalhar e enviar.
 
-**Exemplo**
+🍰 **Na cozinha:** antes de cozinhar, veja se alguém mexeu na receita. Depois, devolva o caderno atualizado.
 
-```bash
-# 1. Obter o projeto (só na primeira vez)
-git clone git@github.com:usuario/meu-projeto.git
-cd meu-projeto
-
-# 2. Atualizar a main
-git switch main
-git pull
-
-# 3. Criar uma branch para a tarefa
-git switch -c feature/backup
-
-# 4. Alterar, commitar e enviar
-git add backup.sh
-git commit -m "Adiciona script de backup"
-git push -u origin feature/backup
-
-# 5. Abrir o Pull Request no GitHub e fazer o merge
-
-# 6. Limpar depois do merge
-git switch main
-git pull
-git branch -d feature/backup
-git push origin --delete feature/backup
-```
-
-**Ver as novidades antes de integrar**
+💡 **Exemplo:**
 
 ```bash
-git fetch
-git log --oneline main..origin/main   # commits que faltam na sua main
-git pull
+git pull                        # 1. traz as novidades
+echo "servir gelado" >> dicas.txt
+git add dicas.txt
+git commit -m "Atualiza dicas"  # 2. registra seu trabalho
+git push                        # 3. envia
 ```
 
-> **Push rejeitado (`fetch first` / `non-fast-forward`):** o remoto tem commits que você não tem. Rode `git pull` e depois `git push`. Evite `--force` em branch compartilhada, pois pode apagar o trabalho de outras pessoas.
-
----
+> 🔎 Em outra máquina, comece com `git clone git@github.com:SEU-USUARIO/receitas.git`.
 
 ### Aula 18 – Lidando com conflito
 
-O conflito ocorre quando duas branches alteram o mesmo trecho de um arquivo, ou quando uma edita o arquivo e a outra o apaga. O Git pausa a integração e deixa a decisão com você.
+🎯 **O que é:** duas versões mudaram **o mesmo trecho** e o Git pede que você decida.
 
-**Exemplo**
+🍰 **Na cozinha:** um chef escreveu "2 xícaras", o outro escreveu "meia". O Git não prova bolo: quem escolhe é você.
 
-A `main` mudou a porta para 8080 e a `feature/porta` mudou para 9090:
+💡 **Exemplo:** vamos provocar um conflito.
 
 ```bash
+git switch -c mais-doce
+echo "acucar: 2 xicaras" > bolo.txt
+git commit -am "Aumenta o acucar"
+
 git switch main
-git merge feature/porta
-# CONFLICT (content): Merge conflict in app.conf
-# Automatic merge failed; fix conflicts and then commit the result.
+echo "acucar: meia xicara" > bolo.txt
+git commit -am "Reduz o acucar"
+
+git merge mais-doce             # CONFLICT: é o esperado
 ```
 
 O arquivo fica assim:
 
 ```text
 <<<<<<< HEAD
-porta=8080
+acucar: meia xicara
 =======
-porta=9090
->>>>>>> feature/porta
+acucar: 2 xicaras
+>>>>>>> mais-doce
 ```
 
-- Entre `<<<<<<< HEAD` e `=======`: versão da branch atual (`main`).
-- Entre `=======` e `>>>>>>>`: versão da branch que está entrando.
-
-**Como resolver**
+De `<<<<<<<` até `=======` está a sua branch atual; dali até `>>>>>>>`, a que está chegando. Deixe o texto final, **sem os marcadores**, e conclua:
 
 ```bash
-# 1. Ver os arquivos em conflito
-git status
-
-# 2. Editar o arquivo: manter o conteúdo correto e apagar os marcadores
-#    Resultado: porta=9090
-
-# 3. Marcar como resolvido e concluir
-git add app.conf
-git commit -m "Resolve conflito de porta"
-
-# 4. Enviar
+echo "acucar: 1 xicara e meia" > bolo.txt
+git add bolo.txt
+git commit -m "Resolve conflito do acucar"
 git push
 ```
 
-**Atalhos**
-
-```bash
-git merge --abort                # desiste e volta ao estado anterior
-git checkout --ours app.conf     # fica com a versão da branch atual
-git checkout --theirs app.conf   # fica com a versão que está entrando
-```
-
-Depois de `--ours` ou `--theirs`, ainda é preciso `git add` e `git commit`.
-
-> **Para reduzir conflitos:** faça `git pull` com frequência, use branches curtas e commits pequenos.
+> 🔎 Se bater o pânico no meio do caminho: `git merge --abort` cancela o merge.
 
 ---
 
-## Resumo rápido
+## 📅 31/12/2026
 
-| Aula | Comando principal |
+### Aula 19 – Git fetch
+
+🎯 **O que é:** baixa as novidades do remoto **sem mexer** nos seus arquivos nem na sua branch.
+
+🍰 **Na cozinha:** espiar o que mudou na estante antes de alterar o seu caderno.
+
+💡 **Exemplo:** edite um arquivo pelo site do GitHub e depois rode:
+
+```bash
+git fetch origin
+git log main..origin/main --oneline   # o que há lá e não aqui
+git diff main origin/main             # compara os conteúdos
+git merge origin/main                 # gostou? incorpore
+```
+
+> 🔎 Por padrão, **`git pull` = `git fetch` + integração** (merge, ou rebase se configurado).
+
+### Aula 20 – Git log
+
+🎯 **O que é:** o histórico de commits: quem, quando, o quê.
+
+🍰 **Na cozinha:** folhear o caderno e ver quando o bolo ganhou cobertura.
+
+💡 **Exemplo:**
+
+```bash
+git --no-pager log --oneline --graph --all   # o mapa das branches
+git --no-pager log -3                        # os 3 últimos commits
+git --no-pager log -p -- bolo.txt            # as mudanças de um arquivo
+git --no-pager log --author="Seu Nome" --since="1 week ago"
+git --no-pager log --grep="acucar"           # busca na mensagem
+```
+
+> 🔎 O `--no-pager` imprime tudo direto na tela. Sem ele, o log pode abrir em um paginador: saia com `q`.
+
+---
+
+## 🧾 Cola rápida
+
+| Situação | Comando |
 |---|---|
-| 13 – Tag | `git tag -a v1.0.0 -m "mensagem"` |
-| 14 – Local e remoto | `git remote -v` |
-| 15 – Criar no GitHub | `ssh -T git@github.com` |
-| 16 – Vincular o local | `git remote add origin <url>` e `git push -u origin main` |
-| 17 – Trabalho remoto | `git pull`, `git switch -c <branch>`, `git push` |
-| 18 – Conflito | Editar, `git add`, `git commit` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Começar um repositório | `git init` |
+| Ver o estado atual | `git status` |
+| Preparar e salvar | `git add arquivo` e `git commit -m "msg"` |
+| Criar uma branch e entrar nela | `git switch -c nome` |
+| Juntar uma branch | `git merge nome` |
+| Alinhar com a main | `git rebase main` |
+| Copiar um commit | `git cherry-pick <hash>` |
+| Marcar uma versão | `git tag -a v1.0.0 -m "msg"` |
+| Espiar o remoto | `git fetch` |
+| Baixar e integrar | `git pull` |
+| Enviar | `git push` |
+| Ver o histórico | `git log --oneline --graph --all` |
